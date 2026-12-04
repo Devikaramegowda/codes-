@@ -1,0 +1,7 @@
+COMPLETE BLOOD COUNT (CBC)
+Haemoglobin   11.2   g/dL   13.0 - 17.0
+Total WBC Count   12500   cells/cumm   4000 - 11000
+Platelet Count   250000   /cumm   150000 - 450000
+Neutrophils   72   %   40 - 75
+Lymphocytes   20   %   20 - 45
+SERUM CREATININE   1.1   mg/dL   0.7 - 1.3

@@ -1,0 +1,4 @@
+2D ECHOCARDIOGRAPHY REPORT
+LVIDd 52 mm
+LVEF: 42 %
+Regional wall motion abnormality in LAD territory. Grade I diastolic dysfunction.

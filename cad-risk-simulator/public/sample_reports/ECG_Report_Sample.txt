@@ -1,0 +1,8 @@
+CITY HEART CLINIC - 12 LEAD ECG REPORT
+Name: Ramesh   Age: 55
+Ventricular Rate: 98 bpm
+PR Interval: 168 ms
+QRS Duration: 96 ms
+QT/QTc: 360/462 ms
+Axis: 45
+Interpretation: Sinus rhythm. ST depression in V4-V6. T wave inversion in lead III.

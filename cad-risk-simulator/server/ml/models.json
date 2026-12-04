@@ -1,0 +1,291 @@
+{
+  "generatedBy": "ml/train_kaggle_models.py",
+  "models": {
+    "framingham": {
+      "name": "framingham_10y_chd",
+      "description": "Logistic regression trained on the Kaggle Framingham Heart Study dataset to predict the probability of coronary heart disease within 10 years.",
+      "features": [
+        "male",
+        "age",
+        "currentSmoker",
+        "cigsPerDay",
+        "BPMeds",
+        "prevalentStroke",
+        "prevalentHyp",
+        "diabetes",
+        "totChol",
+        "sysBP",
+        "diaBP",
+        "BMI",
+        "heartRate",
+        "glucose"
+      ],
+      "mean": [
+        0.42924528301886794,
+        49.58018867924528,
+        0.49410377358490565,
+        8.94433962264151,
+        0.029245283018867925,
+        0.00589622641509434,
+        0.3106132075471698,
+        0.025707547169811322,
+        236.6676886792453,
+        132.35459905660377,
+        82.89775943396226,
+        25.79900471698113,
+        75.87877358490566,
+        81.60094339622641
+      ],
+      "scale": [
+        0.4949684535653963,
+        8.571931155695607,
+        0.49996523330533893,
+        11.903373393656414,
+        0.1684933127456821,
+        0.0765601784817426,
+        0.46274468429624194,
+        0.15826139512946058,
+        44.32325184473448,
+        22.030701189168134,
+        11.908989872830718,
+        4.070294563071133,
+        12.022519059400233,
+        22.85764392719548
+      ],
+      "coef": [
+        0.24768598361298338,
+        0.5342977940041079,
+        0.006680568137341356,
+        0.25489977202696146,
+        0.04088372425660837,
+        0.07373522275095384,
+        0.10653232343467528,
+        0.029728139790007553,
+        0.08052682478092381,
+        0.3102192384908212,
+        -0.03296404599944271,
+        0.014359222395344767,
+        -0.017587495140172556,
+        0.15390752225923154
+      ],
+      "intercept": -1.9765523362948851,
+      "medians": {
+        "male": 0.0,
+        "age": 49.0,
+        "currentSmoker": 0.0,
+        "cigsPerDay": 0.0,
+        "BPMeds": 0.0,
+        "prevalentStroke": 0.0,
+        "prevalentHyp": 0.0,
+        "diabetes": 0.0,
+        "totChol": 234.0,
+        "sysBP": 128.0,
+        "diaBP": 82.0,
+        "BMI": 25.4,
+        "heartRate": 75.0,
+        "glucose": 78.0
+      },
+      "metrics": {
+        "auc": 0.702,
+        "accuracy": 0.675,
+        "sensitivity": 0.62,
+        "precision": 0.261,
+        "threshold": 0.152,
+        "n_train": 3392,
+        "n_test": 848,
+        "positive_rate": 0.152
+      },
+      "featureStats": {
+        "male": {
+          "mean": 0.43,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "age": {
+          "mean": 49.58,
+          "min": 32.0,
+          "max": 70.0
+        },
+        "currentSmoker": {
+          "mean": 0.49,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "cigsPerDay": {
+          "mean": 9.01,
+          "min": 0.0,
+          "max": 70.0
+        },
+        "BPMeds": {
+          "mean": 0.03,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "prevalentStroke": {
+          "mean": 0.01,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "prevalentHyp": {
+          "mean": 0.31,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "diabetes": {
+          "mean": 0.03,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "totChol": {
+          "mean": 236.7,
+          "min": 107.0,
+          "max": 696.0
+        },
+        "sysBP": {
+          "mean": 132.35,
+          "min": 83.5,
+          "max": 295.0
+        },
+        "diaBP": {
+          "mean": 82.9,
+          "min": 48.0,
+          "max": 142.5
+        },
+        "BMI": {
+          "mean": 25.8,
+          "min": 15.54,
+          "max": 56.8
+        },
+        "heartRate": {
+          "mean": 75.88,
+          "min": 44.0,
+          "max": 143.0
+        },
+        "glucose": {
+          "mean": 81.96,
+          "min": 40.0,
+          "max": 394.0
+        }
+      },
+      "rows": 4240
+    },
+    "uci": {
+      "name": "uci_cad_presence",
+      "description": "Logistic regression trained on the Kaggle Heart Disease UCI (Cleveland) dataset to estimate the probability of angiographic coronary artery disease from resting/exercise ECG and basic clinical features.",
+      "features": [
+        "age",
+        "sex",
+        "trestbps",
+        "chol",
+        "fbs",
+        "restecg",
+        "thalach",
+        "exang",
+        "oldpeak"
+      ],
+      "mean": [
+        54.366336633663366,
+        0.6831683168316832,
+        131.62376237623764,
+        246.26402640264027,
+        0.1485148514851485,
+        0.528052805280528,
+        149.64686468646866,
+        0.32673267326732675,
+        1.0396039603960396
+      ],
+      "scale": [
+        9.067101638577872,
+        0.46524119304834577,
+        17.509178065734393,
+        51.74515101045713,
+        0.3556096038825341,
+        0.5249911240963214,
+        22.86733258188924,
+        0.46901858543869346,
+        1.1591574732421364
+      ],
+      "coef": [
+        0.1799011005124555,
+        0.764552260681017,
+        0.210826340958123,
+        0.26950669837457064,
+        -0.06820209509732637,
+        -0.16716773494820247,
+        -0.6545288765014698,
+        0.6637656581607059,
+        0.6907650766380361
+      ],
+      "intercept": -0.19399958907091353,
+      "medians": {
+        "age": 55.0,
+        "sex": 1.0,
+        "trestbps": 130.0,
+        "chol": 240.0,
+        "fbs": 0.0,
+        "restecg": 1.0,
+        "thalach": 153.0,
+        "exang": 0.0,
+        "oldpeak": 0.8
+      },
+      "metrics": {
+        "auc": 0.872,
+        "accuracy": 0.787,
+        "sensitivity": 0.679,
+        "precision": 0.826,
+        "threshold": 0.5,
+        "n_train": 242,
+        "n_test": 61,
+        "positive_rate": 0.455
+      },
+      "featureStats": {
+        "age": {
+          "mean": 54.37,
+          "min": 29.0,
+          "max": 77.0
+        },
+        "sex": {
+          "mean": 0.68,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "trestbps": {
+          "mean": 131.62,
+          "min": 94.0,
+          "max": 200.0
+        },
+        "chol": {
+          "mean": 246.26,
+          "min": 126.0,
+          "max": 564.0
+        },
+        "fbs": {
+          "mean": 0.15,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "restecg": {
+          "mean": 0.53,
+          "min": 0.0,
+          "max": 2.0
+        },
+        "thalach": {
+          "mean": 149.65,
+          "min": 71.0,
+          "max": 202.0
+        },
+        "exang": {
+          "mean": 0.33,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "oldpeak": {
+          "mean": 1.04,
+          "min": 0.0,
+          "max": 6.2
+        }
+      },
+      "rows": 303
+    }
+  }
+}

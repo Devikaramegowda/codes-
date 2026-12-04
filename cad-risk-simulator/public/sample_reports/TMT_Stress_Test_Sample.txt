@@ -1,0 +1,7 @@
+TREADMILL TEST (TMT) - BRUCE PROTOCOL
+Target Heart Rate: 145 bpm
+Max Heart Rate Achieved: 138 bpm
+METs: 7.0
+Exercise Time: 6:30 min
+ST depression: 2.0 mm in V5
+Impression: TMT is positive for inducible ischemia. Angina during exercise.
