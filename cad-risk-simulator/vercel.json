@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+<<<<<<< HEAD
     { "source": "/((?!api/).*)", "destination": "/index.html" }
+=======
+    { "source": "/(.*)", "destination": "/index.html" }
+>>>>>>> origin/main
   ]
 }

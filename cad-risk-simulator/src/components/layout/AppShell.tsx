@@ -12,8 +12,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Sidebar } from './Sidebar';
 import { MobileTabBar } from './MobileTabBar';
+<<<<<<< HEAD
 import { ReportUploadZone } from '../ReportUpload/ReportUploadZone';
 import { ReportUploadPanel } from '../ReportUpload/ReportUploadPanel';
+=======
+import { CadRiskTrendBar } from '../Dashboard/CadRiskTrendBar';
+>>>>>>> origin/main
 
 // ── Live Clock ───────────────────────────────────────────────────────────────
 
@@ -116,6 +120,7 @@ function ThemeToggleButton() {
   );
 }
 
+<<<<<<< HEAD
 // ── Arohan Logo Component ───────────────────────────────────────────────────
 
 function ArohanLogo() {
@@ -199,6 +204,22 @@ const NAV_LABELS: Record<string, { section: string; page: string }> = {
   simlogs: { section: 'Analysis', page: 'Sim Logs' },
   history: { section: 'Analysis', page: 'History' },
   info: { section: 'Analysis', page: 'Info Reference' },
+=======
+// ── Nav label map for breadcrumbs ────────────────────────────────────────────
+
+const NAV_LABELS: Record<string, { section: string; page: string }> = {
+  dashboard:  { section: 'Monitor',   page: 'Dashboard' },
+  waveforms:  { section: 'Monitor',   page: 'Live Waveforms' },
+  profile:    { section: 'Patient',   page: 'Patient Profile' },
+  labreport:  { section: 'Patient',   page: 'Lab Report' },
+  scenarios:  { section: 'Patient',   page: 'Scenarios' },
+  riskengine: { section: 'Analysis',  page: 'Risk Engine' },
+  fusion:     { section: 'Analysis',  page: 'Fusion Layers' },
+  healthytip: { section: 'Analysis',  page: 'Healthy Tips' },
+  simlogs:    { section: 'Analysis',  page: 'Sim Logs' },
+  history:    { section: 'Analysis',  page: 'History' },
+  info:       { section: 'Analysis',  page: 'Info Reference' },
+>>>>>>> origin/main
 };
 
 // ── AppShell Component ───────────────────────────────────────────────────────
@@ -218,7 +239,10 @@ interface AppShellProps {
 
 export function AppShell({ children, rightPanelContent, topBarCenter, activeNav, onNavChange }: AppShellProps) {
   const navInfo = NAV_LABELS[activeNav] ?? { section: 'Monitor', page: 'Dashboard' };
+<<<<<<< HEAD
   const [reportPanelOpen, setReportPanelOpen] = useState(false);
+=======
+>>>>>>> origin/main
 
   return (
     <div className="app-shell">
@@ -229,6 +253,7 @@ export function AppShell({ children, rightPanelContent, topBarCenter, activeNav,
       <div className="app-main">
         {/* ── TOP BAR (spans center + right columns) ──────────────── */}
         <header className="shell-topbar">
+<<<<<<< HEAD
           {/* Left: Arohan Logo + Platform Title + Page Breadcrumb */}
           <div
             className="shell-topbar-brand"
@@ -249,10 +274,19 @@ export function AppShell({ children, rightPanelContent, topBarCenter, activeNav,
           </div>
 
           {/* Center: Scenario preset selector (injected) */}
+=======
+          {/* Left: Current page label */}
+          <div className="shell-topbar-breadcrumb">
+            <span className="breadcrumb-current">{navInfo.page}</span>
+          </div>
+
+          {/* Center: Scenario preset pills (injected) */}
+>>>>>>> origin/main
           <div className="shell-topbar-pills">
             {topBarCenter}
           </div>
 
+<<<<<<< HEAD
           {/* Right: Risk status indicator + clock + settings */}
           <div className="shell-topbar-right">
             <button
@@ -271,6 +305,10 @@ export function AppShell({ children, rightPanelContent, topBarCenter, activeNav,
             </button>
             <TopBarRiskStatus />
             <ReportUploadZone compact onFileSelected={() => setReportPanelOpen(true)} />
+=======
+          {/* Right: clock + settings */}
+          <div className="shell-topbar-right">
+>>>>>>> origin/main
             <ShellLiveClock />
             <ThemeToggleButton />
           </div>
@@ -278,11 +316,19 @@ export function AppShell({ children, rightPanelContent, topBarCenter, activeNav,
 
         {/* ── CONTENT BODY: Center + Right split ──────────────────── */}
         <div className="app-content-body">
+<<<<<<< HEAD
           {/* CENTER: main content area */}
+=======
+          {/* CENTER: main content + persistent bottom CAD Risk Trend bar */}
+>>>>>>> origin/main
           <div className="app-center">
             <div className="app-center-scroll">
               {children}
             </div>
+<<<<<<< HEAD
+=======
+            <CadRiskTrendBar />
+>>>>>>> origin/main
           </div>
 
           {/* RIGHT: fixed risk panel */}
@@ -294,9 +340,16 @@ export function AppShell({ children, rightPanelContent, topBarCenter, activeNav,
 
       {/* ── MOBILE: Bottom tab bar (visible < 768px only) ─────────── */}
       <MobileTabBar activeTabId={activeNav} onTabChange={onNavChange} />
+<<<<<<< HEAD
 
       {/* ── Report Upload Slide-in Panel (global overlay) ──────────────── */}
       <ReportUploadPanel isOpen={reportPanelOpen} onClose={() => setReportPanelOpen(false)} />
     </div>
   );
 }
+=======
+    </div>
+  );
+}
+
+>>>>>>> origin/main

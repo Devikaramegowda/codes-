@@ -11,9 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+<<<<<<< HEAD
 .env
 .env.*
 !.env.example
+=======
+>>>>>>> origin/main
 
 # Editor directories and files
 .vscode/*
@@ -32,9 +35,12 @@ __pycache__/
 *$py.class
 ml/models/ecg/*.keras
 ml/models/ecg/*.npz
+<<<<<<< HEAD
 
 # CardioCare API data (database, uploaded reports, JWT secret)
 server/data/
 
 # Never commit browser profiles (contained saved logins / history)
 **/chrome_profile/
+=======
+>>>>>>> origin/main

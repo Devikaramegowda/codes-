@@ -183,7 +183,11 @@ export function CacCard() {
     <div id="readout-cac" className="panel-card flex flex-col justify-between" style={{ padding: 'var(--space-md)' }}>
       {/* Header row */}
       <div className="flex items-center justify-between">
+<<<<<<< HEAD
         <span className="eyebrow-label">Coronary Artery Calcium Score (CAC)</span>
+=======
+        <span className="eyebrow-label">Calcium Score (CAC)</span>
+>>>>>>> origin/main
         <span
           style={{
             fontSize: 9,

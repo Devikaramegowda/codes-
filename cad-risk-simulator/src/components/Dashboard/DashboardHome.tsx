@@ -9,12 +9,19 @@
 
 import React, { useState } from 'react';
 import { useSimStore } from '../../store/simStore';
+<<<<<<< HEAD
+=======
+import { WEIGHTS } from '../../riskEngine';
+>>>>>>> origin/main
 import { classifyBP } from '../../lib/bpRanges';
 import { CardiacReadouts } from '../layout/RightPanelContent';
 import { CVDInfoPanel } from './CVDInfoPanel';
 import { RangeIndicator } from '../RangeIndicator';
 import { FaiCard, CacCard } from './CtBiomarkerCards';
+<<<<<<< HEAD
 import { CadRiskTrendBar } from './CadRiskTrendBar';
+=======
+>>>>>>> origin/main
 
 // ── Risk helpers ─────────────────────────────────────────────────────────────
 
@@ -29,6 +36,7 @@ function hrvStatusLabel(hrv: number): { label: string; color: string } {
   return { label: 'Healthy', color: 'var(--risk-low)' };
 }
 
+<<<<<<< HEAD
 // ── Lab Summary Card Component ───────────────────────────────────────────────
 
 function LabSummaryCard({ onOpenLabReport }: { onOpenLabReport?: () => void }) {
@@ -150,6 +158,27 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
   const riskResult = useSimStore(s => s.riskResult);
   const patientProfile = useSimStore(s => s.patientProfile);
   const activeProfile = useSimStore(s => s.activeProfile);
+=======
+// ── INTERHEART weight factors for display ────────────────────────────────────
+
+const INTERHEART_FACTORS: { key: keyof typeof WEIGHTS; label: string }[] = [
+  { key: 'apoB',          label: 'ApoB/ApoA1 Ratio' },
+  { key: 'bloodPressure', label: 'Hypertension' },
+  { key: 'smoking',       label: 'Smoking' },
+  { key: 'stress',        label: 'Psychosocial Stress' },
+  { key: 'heartRate',     label: 'Dyslipidaemia' },
+];
+
+// Max weight among displayed factors, for relative bar scaling
+const MAX_WEIGHT = Math.max(...INTERHEART_FACTORS.map(f => WEIGHTS[f.key]));
+
+// ── Component ────────────────────────────────────────────────────────────────
+
+export function DashboardHome() {
+  const snapshot = useSimStore(s => s.snapshot);
+  const riskResult = useSimStore(s => s.riskResult);
+  const patientProfile = useSimStore(s => s.patientProfile);
+>>>>>>> origin/main
   const echonextResult = useSimStore(s => s.echonextResult);
   const runEchoNext = useSimStore(s => s.runEchoNext);
 
@@ -166,11 +195,19 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
     }, 350);
   };
 
+<<<<<<< HEAD
   const band = riskResult?.band ?? 'Low';
   const score = riskResult?.score ?? 0;
   const hr = snapshot?.heartRate ?? 0;
   const sys = snapshot?.systolic ?? 120;
   const dia = snapshot?.diastolic ?? 80;
+=======
+  const band  = riskResult?.band ?? 'Low';
+  const score = riskResult?.score ?? 0;
+  const hr    = snapshot?.heartRate ?? 0;
+  const sys   = snapshot?.systolic ?? 120;
+  const dia   = snapshot?.diastolic ?? 80;
+>>>>>>> origin/main
   const hrvVal = snapshot?.hrv ?? 0;
 
   const bpInfo = classifyBP(sys, dia);
@@ -178,6 +215,7 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
 
   return (
     <div className="dashboard-home">
+<<<<<<< HEAD
 
       {/* ── Top Row: 4 Stat Cards ──────────────────────────────────── */}
       <div className="dash-stat-grid">
@@ -193,24 +231,48 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
               : band === 'Moderate'
                 ? 'Some risk factors are elevated. Close monitoring and lifestyle adjustments are recommended.'
                 : 'Multiple risk factors are significantly elevated. Urgent clinical review is recommended.'}
+=======
+      {/* ── Top Row: 4 Stat Cards ──────────────────────────────────── */}
+      <div className="dash-stat-grid">
+        {/* Card 1: Current Risk Score */}
+        <div className="panel-card dash-stat-card">
+          <span className="dash-stat-label">Current Risk Score</span>
+          <span className="dash-stat-value" style={{ fontFamily: 'var(--font-mono)' }}>
+            {Math.round(score)}
+          </span>
+          <span className="dash-stat-sub" style={{ color: getRiskColor(band) }}>
+            {band} Risk
+>>>>>>> origin/main
           </span>
         </div>
 
         {/* Card 2: Heart Rate */}
         <div className="panel-card dash-stat-card">
+<<<<<<< HEAD
           <span className="dash-stat-label">Heart Rate (HR)</span>
+=======
+          <span className="dash-stat-label">Heart Rate</span>
+>>>>>>> origin/main
           <span className="dash-stat-value" style={{ fontFamily: 'var(--font-mono)' }}>
             {hr} <span className="dash-stat-unit">BPM</span>
           </span>
           <span className="dash-stat-sub" style={{ color: 'var(--text-secondary)' }}>
+<<<<<<< HEAD
             Normal Sinus Rhythm (NSR)
+=======
+            NSR
+>>>>>>> origin/main
           </span>
           <RangeIndicator rangeKey="heartRate" value={hr} />
         </div>
 
         {/* Card 3: Blood Pressure */}
         <div className="panel-card dash-stat-card">
+<<<<<<< HEAD
           <span className="dash-stat-label">Blood Pressure (BP)</span>
+=======
+          <span className="dash-stat-label">Blood Pressure</span>
+>>>>>>> origin/main
           <span className="dash-stat-value" style={{ fontFamily: 'var(--font-mono)' }}>
             {sys}/{dia} <span className="dash-stat-unit">mmHg</span>
           </span>
@@ -225,7 +287,11 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
 
         {/* Card 4: HRV RMSSD */}
         <div className="panel-card dash-stat-card">
+<<<<<<< HEAD
           <span className="dash-stat-label">Heart Rate Variability (RMSSD)</span>
+=======
+          <span className="dash-stat-label">HRV RMSSD</span>
+>>>>>>> origin/main
           <span className="dash-stat-value" style={{ fontFamily: 'var(--font-mono)' }}>
             {Math.round(hrvVal)} <span className="dash-stat-unit">ms</span>
           </span>
@@ -236,6 +302,7 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
         </div>
       </div>
 
+<<<<<<< HEAD
       {/* ── CT Biomarker Readouts (FAI & CAC) ─────────────────────── */}
       <div
         style={{
@@ -269,6 +336,8 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
         <LabSummaryCard onOpenLabReport={onOpenLabReport} />
       </div>
 
+=======
+>>>>>>> origin/main
       {/* ── EchoNext 1D ResNet-34 Diagnostic Card ─────────────────── */}
       <div
         className="panel-card"
@@ -319,7 +388,11 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>
+<<<<<<< HEAD
             <span style={{ color: 'var(--text-secondary)' }}>Structural Heart Disease (SHD) Index: </span>
+=======
+            <span style={{ color: 'var(--text-secondary)' }}>SHD Index: </span>
+>>>>>>> origin/main
             <strong style={{ color: echonextResult.predictions.SHD >= 0.3 ? 'var(--risk-high)' : 'var(--accent)' }}>
               {(echonextResult.predictions.SHD * 100).toFixed(0)}%
             </strong>
@@ -362,6 +435,55 @@ export function DashboardHome({ onOpenLabReport }: DashboardHomeProps) {
         </div>
       </div>
 
+<<<<<<< HEAD
+=======
+      {/* ── CT Biomarker Readouts (FAI & CAC) ─────────────────────── */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+          gap: 'var(--space-md)',
+          marginBottom: 'var(--space-md)',
+        }}
+      >
+        <FaiCard />
+        <CacCard />
+      </div>
+
+      {/* ── Cardiac Readouts ─────────────────────────────────────── */}
+      <div className="panel-card dash-cardiac-panel">
+        <div className="dash-panel-header">CARDIAC READOUTS</div>
+        <div className="dash-cardiac-body">
+          <CardiacReadouts />
+        </div>
+      </div>
+
+      {/* ── Bottom Row: INTERHEART Weights ───────────────────────── */}
+      <div className="dash-summary-row">
+        <div className="panel-card dash-interheart-panel">
+          <div className="dash-panel-header">INTERHEART WEIGHTS</div>
+          <div className="dash-interheart-list">
+            {INTERHEART_FACTORS.map(({ key, label }) => {
+              const weight = WEIGHTS[key];
+              const pct = (weight / MAX_WEIGHT) * 100;
+              return (
+                <div key={key} className="dash-interheart-row">
+                  <span className="dash-interheart-name">{label}</span>
+                  <div className="dash-interheart-bar-track">
+                    <div
+                      className="dash-interheart-bar-fill"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <span className="dash-interheart-val">{weight.toFixed(2)}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+>>>>>>> origin/main
       {/* ── CVD Disease Info Panel (only renders when CVD scenario is active) ── */}
       <CVDInfoPanel />
     </div>

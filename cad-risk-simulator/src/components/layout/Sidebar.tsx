@@ -5,8 +5,12 @@
  * and footer. Desktop only — hidden on mobile (replaced by MobileTabBar).
  */
 
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { useWorkbenchContext } from '../../portal/workbenchContext';
+=======
+import React from 'react';
+>>>>>>> origin/main
 
 // ── Nav item type ────────────────────────────────────────────────────────────
 
@@ -109,6 +113,7 @@ const IconInfo = (
   </svg>
 );
 
+<<<<<<< HEAD
 const IconReport = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
     <path d="M11 2H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 14h6a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 11 2z" />
@@ -118,6 +123,8 @@ const IconReport = (
   </svg>
 );
 
+=======
+>>>>>>> origin/main
 const IconBrain = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="8" cy="8" r="2.5" />
@@ -138,11 +145,27 @@ const IconGithub = (
   </svg>
 );
 
+<<<<<<< HEAD
 
 const IconLanding = (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
     <path d="M1 8s3-5 7-5 7 5 7 5-3 5-7 5-7-5-7-5z" />
     <circle cx="8" cy="8" r="2.5" />
+=======
+// ── Logo mark (heart/monitor icon) ───────────────────────────────────────────
+
+const LogoMark = (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <rect width="20" height="20" rx="4" fill="var(--accent)" fillOpacity="0.12" />
+    <polyline
+      points="3,10 6,10 8,5 10,15 12,7 14,10 17,10"
+      fill="none"
+      stroke="var(--accent)"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+>>>>>>> origin/main
   </svg>
 );
 
@@ -152,23 +175,35 @@ const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Monitor',
     items: [
+<<<<<<< HEAD
       { id: 'dashboard', label: 'Dashboard', icon: IconDashboard },
       { id: 'waveforms', label: 'Live Waveforms', icon: IconWaveform },
+=======
+      { id: 'dashboard',  label: 'Dashboard',      icon: IconDashboard },
+      { id: 'waveforms',  label: 'Live Waveforms',  icon: IconWaveform },
+>>>>>>> origin/main
     ],
   },
   {
     label: 'Patient',
     items: [
+<<<<<<< HEAD
       { id: 'landing', label: 'Patient Overview', icon: IconLanding },
       { id: 'profile', label: 'Patient Profile', icon: IconPerson },
       { id: 'labreport', label: 'Lab Report', icon: IconFlask },
       { id: 'report', label: 'Patient Report', icon: IconReport },
       { id: 'scenarios', label: 'Scenarios', icon: IconGrid },
+=======
+      { id: 'profile',   label: 'Patient Profile',  icon: IconPerson },
+      { id: 'labreport',  label: 'Lab Report',       icon: IconFlask },
+      { id: 'scenarios', label: 'Scenarios',         icon: IconGrid },
+>>>>>>> origin/main
     ],
   },
   {
     label: 'Analysis',
     items: [
+<<<<<<< HEAD
       { id: 'echonext', label: 'EchoNext CNN', icon: IconBrain },
       { id: 'riskengine', label: 'Risk Engine', icon: IconGauge },
       { id: 'fusion', label: 'Fusion Layers', icon: IconLayers },
@@ -176,6 +211,15 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'simlogs', label: 'Sim Logs', icon: IconList },
       { id: 'history', label: 'History', icon: IconClock },
       { id: 'info', label: 'Info', icon: IconInfo },
+=======
+      { id: 'echonext',   label: 'EchoNext CNN',    icon: IconBrain },
+      { id: 'riskengine', label: 'Risk Engine',     icon: IconGauge },
+      { id: 'fusion',     label: 'Fusion Layers',   icon: IconLayers },
+      { id: 'healthytip', label: 'Healthy Tip',     icon: IconHeart },
+      { id: 'simlogs',    label: 'Sim Logs',        icon: IconList },
+      { id: 'history',    label: 'History',         icon: IconClock },
+      { id: 'info',       label: 'Info',            icon: IconInfo },
+>>>>>>> origin/main
     ],
   },
 ];
@@ -188,6 +232,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ activeNavId, onNavChange }: SidebarProps) {
+<<<<<<< HEAD
   const [isEnlarged, setIsEnlarged] = useState(false);
   // When opened from the CardioCare portal, only the pages allowed for the user's role are listed.
   const allowedNav = useWorkbenchContext(s => s.allowedNav);
@@ -288,5 +333,52 @@ export function Sidebar({ activeNavId, onNavChange }: SidebarProps) {
         </div>
       )}
     </>
+=======
+  return (
+    <aside className="sidebar" aria-label="Main navigation">
+      {/* App Identity */}
+      <div className="sidebar-identity">
+        <div className="sidebar-identity-name">
+          {LogoMark}
+          CAD Monitor
+        </div>
+        <div className="sidebar-identity-version">v1.0 · SIMULATED</div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="sidebar-nav">
+        {NAV_GROUPS.map(group => (
+          <div key={group.label}>
+            <div className="sidebar-group-label">{group.label}</div>
+            {group.items.map(item => (
+              <button
+                key={item.id}
+                type="button"
+                className={`sidebar-nav-item${activeNavId === item.id ? ' active' : ''}`}
+                onClick={() => onNavChange(item.id)}
+                aria-current={activeNavId === item.id ? 'page' : undefined}
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="sidebar-footer">
+        <a
+          href="https://github.com/anirudh0405/codes"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {IconGithub}
+          Docs
+        </a>
+        <span>v1.0.0</span>
+      </div>
+    </aside>
+>>>>>>> origin/main
   );
 }

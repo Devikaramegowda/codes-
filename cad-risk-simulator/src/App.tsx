@@ -1,5 +1,9 @@
 /**
+<<<<<<< HEAD
  * CAD Risk Simulator — Medical Monitor Dashboard
+=======
+ * CAD Risk Simulator â€” Medical Monitor Dashboard
+>>>>>>> origin/main
  * ===============================================
  * Design: Black minimalist professional monitoring UI.
  * Font: Inter only (tabular-nums for all numeric readouts).
@@ -13,7 +17,10 @@ import { PRESET_CATEGORIES, SCENARIO_PRESETS, PresetCategory } from './presets';
 import { MockParams } from './hal/MockSensorSources';
 import { SensorType } from './hal/ISensorSource';
 import { usePipeline } from './hooks/usePipeline';
+<<<<<<< HEAD
 import { useWorkbenchContext } from './portal/workbenchContext';
+=======
+>>>>>>> origin/main
 import { WEIGHTS } from './riskEngine';
 import AnimatedButton from '@/components/ui/AnimatedButton';
 import { AnimatedNumber, AnimatedScore } from '@/components/ui/AnimatedNumber';
@@ -24,7 +31,10 @@ import { LiveWaveforms } from '@/components/Dashboard/LiveWaveforms';
 import { RightPanelContent, RightPanelMobileWrapper } from '@/components/layout/RightPanelContent';
 import { PatientProfilePage } from '@/components/pages/PatientProfilePage';
 import { LabReportPage } from '@/components/pages/LabReportPage';
+<<<<<<< HEAD
 import { PatientReportPage } from '@/components/pages/PatientReportPage';
+=======
+>>>>>>> origin/main
 import { ScenariosPage } from '@/components/pages/ScenariosPage';
 import { RiskEnginePage } from '@/components/pages/RiskEnginePage';
 import { FusionLayersPage } from '@/components/pages/FusionLayersPage';
@@ -34,9 +44,14 @@ import { InfoPage } from '@/components/pages/InfoPage';
 import { HistoryPage } from '@/components/pages/HistoryPage';
 import { EchoNextArchitecturePage } from '@/components/pages/EchoNextArchitecturePage';
 import { MagneticButton } from '@/components/ui/magnetic-button';
+<<<<<<< HEAD
 import { PatientLandingPage } from '@/components/PatientLanding/PatientLandingPage';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
+=======
+
+// â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+>>>>>>> origin/main
 
 function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(' ');
@@ -48,7 +63,11 @@ function getRiskColor(band: string): string {
   return 'var(--accent)';
 }
 
+<<<<<<< HEAD
 // ─── Tooltip Descriptions ────────────────────────────────────────────────────
+=======
+// â”€â”€â”€ Tooltip Descriptions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+>>>>>>> origin/main
 
 const TOOLTIPS: Record<string, string> = {
   heartRate: 'Number of heartbeats per minute, derived from the ECG or PPG waveform.',
@@ -67,7 +86,11 @@ const TOOLTIPS: Record<string, string> = {
   bloodPressure: 'Systolic and diastolic arterial pressure. Sustained elevation is a major modifiable risk factor for coronary artery disease.',
 };
 
+<<<<<<< HEAD
 // ─── InfoTooltip Component ───────────────────────────────────────────────────
+=======
+// â”€â”€â”€ InfoTooltip Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+>>>>>>> origin/main
 
 function InfoTooltip({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
@@ -212,6 +235,7 @@ function LiveClock() {
 
 import { ScenarioPresetBar } from '@/components/layout/ScenarioPresetBar';
 
+<<<<<<< HEAD
 // ─── Main Application Layout ─────────────────────────────────────────────────
 
 export default function App({ initialNav, embedded = false }: { initialNav?: string; embedded?: boolean } = {}) {
@@ -266,6 +290,17 @@ export default function App({ initialNav, embedded = false }: { initialNav?: str
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [embedded]);
+=======
+// â”€â”€â”€ Main Application Layout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+export default function App() {
+  usePipeline();
+
+  const [labReportOpen, setLabReportOpen] = useState(false);
+  const [activeNav, setActiveNav] = useState('dashboard');
+  const lastLoggedHistoryNav = useRef<string | null>(null);
+  const handleNavChange = useCallback((id: string) => { setActiveNav(id); }, []);
+>>>>>>> origin/main
 
   useEffect(() => {
     if (activeNav !== 'history') {
@@ -294,6 +329,7 @@ export default function App({ initialNav, embedded = false }: { initialNav?: str
     }
   }, [activeNav]);
 
+<<<<<<< HEAD
   // If patient landing overview is active, render the clean patient-facing landing page
   if (activeNav === 'landing') {
     return <PatientLandingPage onOpenDashboard={() => handleNavChange('dashboard')} />;
@@ -328,6 +364,38 @@ export default function App({ initialNav, embedded = false }: { initialNav?: str
         {activeNav === 'info' && <InfoPage />}
       </AppShell>
       <RightPanelMobileWrapper />
+=======
+  return (
+    <>
+    <AppShell
+      activeNav={activeNav}
+      onNavChange={handleNavChange}
+      topBarCenter={
+        <ScenarioPresetBar onLabReport={() => setLabReportOpen(true)} />
+      }
+      rightPanelContent={<RightPanelContent />}
+    >
+      {/* Lab Report Summary Modal */}
+      {labReportOpen && <LabReportSummary onClose={() => setLabReportOpen(false)} />}
+
+      {/* CENTER CONTENT: Routed by activeNav */}
+      {activeNav === 'dashboard' && <DashboardHome />}
+      {activeNav === 'waveforms' && <LiveWaveforms />}
+      {activeNav === 'profile' && <PatientProfilePage />}
+      {activeNav === 'labreport' && <LabReportPage />}
+      {activeNav === 'scenarios' && <ScenariosPage />}
+      {activeNav === 'echonext' && <EchoNextArchitecturePage />}
+      {activeNav === 'riskengine' && <RiskEnginePage />}
+      {activeNav === 'fusion' && <FusionLayersPage />}
+      {activeNav === 'healthytip' && <HealthyTipsPage />}
+      {activeNav === 'simlogs' && <SimLogsPage />}
+      {activeNav === 'history' && <HistoryPage />}
+      {activeNav === 'info' && <InfoPage />}
+
+
+    </AppShell>
+    <RightPanelMobileWrapper />
+>>>>>>> origin/main
     </>
   );
 }

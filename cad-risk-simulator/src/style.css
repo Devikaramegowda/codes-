@@ -6,6 +6,7 @@
 /* ── CAD Risk Simulator — Clinical Monitor Design System ─────────────────── */
 :root {
   /* Page & surface backgrounds */
+<<<<<<< HEAD
   --bg: #0A0A0B;
   --surface: #111113;
   --surface-alt: #18181B;
@@ -37,26 +38,67 @@
 
   /* Typography */
   --font-ui: Inter, -apple-system, sans-serif;
+=======
+  --bg:           #0A0A0B;
+  --surface:      #111113;
+  --surface-alt:  #18181B;
+
+  /* Borders & dividers */
+  --border:       #27272A;
+
+  /* Accent — single primary color */
+  --accent:       #4A9DFF;
+
+  /* Risk state colors */
+  --risk-low:      #34C759;
+  --risk-moderate: #D8A13B;
+  --risk-high:     #D9534F;
+
+  /* Backward-compatible aliases (used by existing components) */
+  --alert-amber:  var(--risk-moderate);
+  --alert-red:    var(--risk-high);
+
+  /* Text scale */
+  --text-primary:   #F4F4F5;
+  --text-secondary: #71717A;
+  --text-tertiary:  #3F3F46;
+
+  /* Typography */
+  --font-ui:   Inter, -apple-system, sans-serif;
+>>>>>>> origin/main
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
   /* Backward-compatible alias */
   --font-body: var(--font-ui);
 
   /* Spacing tokens */
+<<<<<<< HEAD
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
+=======
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+>>>>>>> origin/main
 
   /* Layout dimensions */
   --sidebar-width: 220px;
   --right-panel-width: 280px;
+<<<<<<< HEAD
   --topbar-height: 52px;
+=======
+  --topbar-height: 48px;
+>>>>>>> origin/main
   --mobile-tabbar-height: 60px;
 }
 
 :root.light-mode {
   /* LIGHT MODE */
+<<<<<<< HEAD
   --bg: #F9F9FB;
   --surface: #FFFFFF;
   --surface-alt: #F4F4F5;
@@ -82,14 +124,38 @@
 *,
 *::before,
 *::after {
+=======
+  --bg:           #F9F9FB;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F4F4F5;
+  --border:       #E4E4E7;
+  --accent:       #2563EB;
+  --risk-low:      #16A34A;
+  --risk-moderate: #D97706;
+  --risk-high:     #DC2626;
+
+  --alert-amber:  var(--risk-moderate);
+  --alert-red:    var(--risk-high);
+
+  --text-primary:   #09090B;
+  --text-secondary: #52525B;
+  --text-tertiary:  #A1A1AA;
+}
+
+*, *::before, *::after {
+>>>>>>> origin/main
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+<<<<<<< HEAD
 html,
 body,
 #root {
+=======
+html, body, #root {
+>>>>>>> origin/main
   height: 100vh;
   height: 100dvh;
   width: 100%;
@@ -104,6 +170,7 @@ body,
   overflow: hidden;
 }
 
+<<<<<<< HEAD
 /* Allow scrolling when patient landing overview page is displayed */
 html:has(.overview-page),
 body:has(.overview-page),
@@ -113,6 +180,8 @@ body:has(.overview-page),
   height: 100% !important;
 }
 
+=======
+>>>>>>> origin/main
 /* Tabular numerics — use on all readout spans */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
@@ -120,6 +189,7 @@ body:has(.overview-page),
 }
 
 /* Custom Scrollbar */
+<<<<<<< HEAD
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -138,26 +208,44 @@ body:has(.overview-page),
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-tertiary);
 }
+=======
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+>>>>>>> origin/main
 
 /* ── Card primitives ─────────────────────────────────────────────────────── */
 .panel-card {
   background: var(--surface);
   border: 1px solid var(--border);
+<<<<<<< HEAD
   border-radius: 10px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
+=======
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+>>>>>>> origin/main
 }
 
 /* Derived / estimated data cards — slightly lighter than primary panels */
 .panel-card-alt {
   background: var(--surface-alt);
   border: 1px solid var(--border);
+<<<<<<< HEAD
   border-radius: 10px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+=======
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+>>>>>>> origin/main
 }
 
 /* ── Eyebrow label — uppercase only for small metadata labels ────────────── */
@@ -176,17 +264,26 @@ input[type=range] {
   appearance: none;
   background: transparent;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 input[type=number] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 input[type=number]::-webkit-inner-spin-button,
 input[type=number]::-webkit-outer-spin-button {
   display: none;
@@ -214,11 +311,17 @@ input[type=number]::-webkit-outer-spin-button {
   flex-direction: column;
   background: var(--surface);
   border-right: 1px solid var(--border);
+<<<<<<< HEAD
   overflow: hidden;
+=======
+  overflow-y: auto;
+  overflow-x: hidden;
+>>>>>>> origin/main
   z-index: 20;
 }
 
 .sidebar-identity {
+<<<<<<< HEAD
   padding: 12px var(--space-md);
   border-bottom: 1px solid var(--border);
   display: flex;
@@ -262,15 +365,42 @@ input[type=number]::-webkit-outer-spin-button {
   object-fit: contain;
   display: block;
   background: transparent;
+=======
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-identity-name {
+  font-family: var(--font-mono);
+  font-variant: all-small-caps;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.sidebar-identity-version {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-top: var(--space-xs);
+  letter-spacing: 0.04em;
+>>>>>>> origin/main
 }
 
 .sidebar-nav {
   flex: 1;
   padding: var(--space-sm) 0;
   overflow-y: auto;
+<<<<<<< HEAD
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+=======
+>>>>>>> origin/main
 }
 
 .sidebar-group-label {
@@ -309,7 +439,11 @@ input[type=number]::-webkit-outer-spin-button {
 
 .sidebar-nav-item.active {
   background: var(--surface-alt);
+<<<<<<< HEAD
   border-left-color: var(--accent);
+=======
+  border-left-color: transparent;
+>>>>>>> origin/main
   font-weight: 500;
 }
 
@@ -318,11 +452,18 @@ input[type=number]::-webkit-outer-spin-button {
   height: 16px;
   flex-shrink: 0;
   color: var(--text-secondary);
+<<<<<<< HEAD
   transition: color 0.15s ease;
 }
 
 .sidebar-nav-item.active svg {
   color: var(--accent);
+=======
+}
+
+.sidebar-nav-item.active svg {
+  color: var(--text-primary);
+>>>>>>> origin/main
 }
 
 .sidebar-footer {
@@ -371,12 +512,16 @@ input[type=number]::-webkit-outer-spin-button {
   padding: 0 var(--space-lg);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
+<<<<<<< HEAD
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+=======
+>>>>>>> origin/main
   gap: var(--space-md);
   z-index: 50;
   position: relative;
 }
 
+<<<<<<< HEAD
 .shell-topbar-brand {
   display: flex;
   align-items: center;
@@ -462,10 +607,22 @@ input[type=number]::-webkit-outer-spin-button {
   align-items: center;
   gap: 6px;
   white-space: nowrap;
+=======
+.shell-topbar-breadcrumb {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+>>>>>>> origin/main
 }
 
 .shell-topbar-breadcrumb .breadcrumb-separator {
   color: var(--text-tertiary);
+<<<<<<< HEAD
   font-size: 13px;
   font-weight: 400;
   opacity: 0.5;
@@ -530,6 +687,13 @@ input[type=number]::-webkit-outer-spin-button {
   font-weight: 600;
   color: var(--text-primary);
   white-space: nowrap;
+=======
+  font-size: 11px;
+}
+
+.shell-topbar-breadcrumb .breadcrumb-current {
+  color: var(--text-primary);
+>>>>>>> origin/main
 }
 
 .shell-topbar-pills {
@@ -584,6 +748,7 @@ input[type=number]::-webkit-outer-spin-button {
   color: var(--text-primary);
 }
 
+<<<<<<< HEAD
 /* ── Enlarged Arohan Logo Modal ─────────────────────────────────────────── */
 .logo-modal-backdrop {
   position: fixed;
@@ -655,6 +820,8 @@ input[type=number]::-webkit-outer-spin-button {
   display: block;
 }
 
+=======
+>>>>>>> origin/main
 /* ── Content body (center + right split) ──────────────────────────────────── */
 .app-content-body {
   flex: 1;
@@ -679,6 +846,7 @@ input[type=number]::-webkit-outer-spin-button {
   overflow-x: hidden;
 }
 
+<<<<<<< HEAD
 /* ── 7-Day Cardiovascular Risk Trend Persistent Bottom Bar ──────────────── */
 .cad-risk-trend-bar {
   display: flex;
@@ -688,6 +856,16 @@ input[type=number]::-webkit-outer-spin-button {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 10px;
+=======
+/* ── CAD Risk Trend Persistent Bottom Bar ───────────────────────────────── */
+.cad-risk-trend-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 8px var(--space-md);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+>>>>>>> origin/main
   width: 100%;
   flex-shrink: 0;
   overflow: hidden;
@@ -726,8 +904,12 @@ input[type=number]::-webkit-outer-spin-button {
 
 .cad-risk-trend-chart {
   flex: 1;
+<<<<<<< HEAD
   height: 60px;
   min-height: 60px;
+=======
+  height: 24px;
+>>>>>>> origin/main
   position: relative;
   display: flex;
   align-items: center;
@@ -743,8 +925,13 @@ input[type=number]::-webkit-outer-spin-button {
 
 @media (max-width: 768px) {
   .cad-risk-trend-bar {
+<<<<<<< HEAD
     padding: 8px 12px 6px;
     gap: 4px;
+=======
+    padding: 6px 12px;
+    gap: 8px;
+>>>>>>> origin/main
   }
 
   .cad-risk-trend-title {
@@ -761,8 +948,12 @@ input[type=number]::-webkit-outer-spin-button {
   }
 
   .cad-risk-trend-chart {
+<<<<<<< HEAD
     height: 48px;
     min-height: 48px;
+=======
+    height: 20px;
+>>>>>>> origin/main
   }
 }
 
@@ -809,7 +1000,11 @@ input[type=number]::-webkit-outer-spin-button {
   padding: var(--space-md);
 }
 
+<<<<<<< HEAD
 .rp-section+.rp-section {
+=======
+.rp-section + .rp-section {
+>>>>>>> origin/main
   border-top: 1px solid var(--border);
 }
 
@@ -838,7 +1033,10 @@ input[type=number]::-webkit-outer-spin-button {
   align-items: center;
   justify-content: center;
   margin: var(--space-xs) 0;
+<<<<<<< HEAD
   filter: drop-shadow(0 0 14px rgba(74, 157, 255, 0.1));
+=======
+>>>>>>> origin/main
 }
 
 .rp-arc-svg {
@@ -862,13 +1060,20 @@ input[type=number]::-webkit-outer-spin-button {
 
 .rp-arc-score {
   font-family: var(--font-mono);
+<<<<<<< HEAD
   font-size: 40px;
+=======
+  font-size: 38px;
+>>>>>>> origin/main
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1;
   padding: 0;
   width: auto;
+<<<<<<< HEAD
   text-shadow: 0 0 24px rgba(74, 157, 255, 0.15);
+=======
+>>>>>>> origin/main
 }
 
 .rp-arc-band-label {
@@ -940,7 +1145,11 @@ input[type=number]::-webkit-outer-spin-button {
   display: flex;
   align-items: center;
   justify-content: center;
+<<<<<<< HEAD
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(255, 255, 255, 0));
+=======
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0));
+>>>>>>> origin/main
   border: 1px solid var(--border);
   border-radius: 8px;
 }
@@ -962,7 +1171,11 @@ input[type=number]::-webkit-outer-spin-button {
 .rp-contrib-legend {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   gap: 8px;
+=======
+  gap: 6px;
+>>>>>>> origin/main
 }
 
 .rp-contrib-legend-row {
@@ -970,6 +1183,7 @@ input[type=number]::-webkit-outer-spin-button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm);
+<<<<<<< HEAD
   padding: 2px 0;
   border-radius: 4px;
   transition: background 0.15s ease;
@@ -977,6 +1191,8 @@ input[type=number]::-webkit-outer-spin-button {
 
 .rp-contrib-legend-row:hover {
   background: rgba(255, 255, 255, 0.03);
+=======
+>>>>>>> origin/main
 }
 
 .rp-contrib-legend-item {
@@ -987,11 +1203,18 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .rp-contrib-legend-dot {
+<<<<<<< HEAD
   width: 10px;
   height: 10px;
   border-radius: 50%;
   flex-shrink: 0;
   box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
+=======
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+>>>>>>> origin/main
 }
 
 .rp-contrib-label {
@@ -1015,14 +1238,22 @@ input[type=number]::-webkit-outer-spin-button {
 .rp-contrib-value {
   font-family: var(--font-mono);
   font-size: 11px;
+<<<<<<< HEAD
   font-weight: 600;
+=======
+  font-weight: 500;
+>>>>>>> origin/main
   color: var(--text-primary);
 }
 
 .rp-contrib-value-inner {
   font-family: var(--font-mono);
   font-size: 11px;
+<<<<<<< HEAD
   font-weight: 600;
+=======
+  font-weight: 500;
+>>>>>>> origin/main
 }
 
 .rp-contrib-bar-track {
@@ -1051,13 +1282,18 @@ input[type=number]::-webkit-outer-spin-button {
 .rp-cardiac-readouts {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   gap: 0;
+=======
+  gap: var(--space-sm);
+>>>>>>> origin/main
 }
 
 .rp-readout-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+<<<<<<< HEAD
   padding: 7px 0;
   min-height: unset;
   border-bottom: 1px solid var(--border);
@@ -1065,6 +1301,9 @@ input[type=number]::-webkit-outer-spin-button {
 
 .rp-readout-row:last-child {
   border-bottom: none;
+=======
+  min-height: 28px;
+>>>>>>> origin/main
 }
 
 .rp-readout-label {
@@ -1114,8 +1353,12 @@ input[type=number]::-webkit-outer-spin-button {
 /* ── Mobile Risk Badge (shown in topbar on mobile) ───────────────────────── */
 
 .rp-mobile-badge {
+<<<<<<< HEAD
   display: none;
   /* visible only via media query */
+=======
+  display: none;     /* visible only via media query */
+>>>>>>> origin/main
 }
 
 /* ── Mobile Bottom Sheet ─────────────────────────────────────────────────── */
@@ -1144,6 +1387,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 @keyframes rp-sheet-slide-up {
+<<<<<<< HEAD
   from {
     transform: translateY(100%);
   }
@@ -1151,6 +1395,10 @@ input[type=number]::-webkit-outer-spin-button {
   to {
     transform: translateY(0);
   }
+=======
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+>>>>>>> origin/main
 }
 
 .rp-bottom-sheet-handle-row {
@@ -1217,6 +1465,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .dash-stat-card {
+<<<<<<< HEAD
   padding: 14px var(--space-md) var(--space-md);
   display: flex;
   flex-direction: column;
@@ -1245,6 +1494,12 @@ input[type=number]::-webkit-outer-spin-button {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
     transform: translateY(-1px);
   }
+=======
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+>>>>>>> origin/main
 }
 
 .dash-stat-label {
@@ -1258,7 +1513,11 @@ input[type=number]::-webkit-outer-spin-button {
 
 .dash-stat-value {
   font-family: var(--font-mono);
+<<<<<<< HEAD
   font-size: 30px;
+=======
+  font-size: 28px;
+>>>>>>> origin/main
   font-weight: 600;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
@@ -1288,11 +1547,18 @@ input[type=number]::-webkit-outer-spin-button {
 .dash-cardiac-panel {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   min-height: 0;
 }
 
 .dash-cardiac-body {
   padding: 6px var(--space-md) 8px;
+=======
+}
+
+.dash-cardiac-body {
+  padding: var(--space-md);
+>>>>>>> origin/main
 }
 
 .dash-panel-header {
@@ -1302,7 +1568,11 @@ input[type=number]::-webkit-outer-spin-button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
+<<<<<<< HEAD
   padding: 8px var(--space-md);
+=======
+  padding: var(--space-md) var(--space-md) var(--space-sm);
+>>>>>>> origin/main
   border-bottom: 1px solid var(--border);
 }
 
@@ -1316,16 +1586,27 @@ input[type=number]::-webkit-outer-spin-button {
 .dash-interheart-list {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   gap: 6px;
   padding: 8px var(--space-md);
+=======
+  gap: var(--space-sm);
+  padding: var(--space-md);
+>>>>>>> origin/main
 }
 
 .dash-interheart-row {
   display: grid;
+<<<<<<< HEAD
   grid-template-columns: 220px 1fr 48px;
   align-items: center;
   gap: var(--space-sm);
   padding: 3px 0;
+=======
+  grid-template-columns: 140px 1fr 48px;
+  align-items: center;
+  gap: var(--space-sm);
+>>>>>>> origin/main
 }
 
 .dash-interheart-name {
@@ -1501,20 +1782,31 @@ input[type=number]::-webkit-outer-spin-button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--space-md);
+<<<<<<< HEAD
   padding: 8px var(--space-md);
+=======
+  padding: var(--space-md);
+>>>>>>> origin/main
 }
 
 .wf-lipid-col {
   display: flex;
   flex-direction: column;
+<<<<<<< HEAD
   gap: 6px;
+=======
+  gap: var(--space-md);
+>>>>>>> origin/main
 }
 
 .wf-lipid-item {
   display: flex;
   flex-direction: column;
   gap: 2px;
+<<<<<<< HEAD
   padding: 4px 0;
+=======
+>>>>>>> origin/main
 }
 
 .wf-lipid-label {
@@ -1652,7 +1944,11 @@ input[type=number]::-webkit-outer-spin-button {
   gap: var(--space-sm);
 }
 
+<<<<<<< HEAD
 .pp-field-row+.pp-field-row {
+=======
+.pp-field-row + .pp-field-row {
+>>>>>>> origin/main
   margin-top: var(--space-xs);
 }
 
@@ -1662,7 +1958,11 @@ input[type=number]::-webkit-outer-spin-button {
   gap: var(--space-xs);
 }
 
+<<<<<<< HEAD
 .pp-field-block+.pp-field-block {
+=======
+.pp-field-block + .pp-field-block {
+>>>>>>> origin/main
   margin-top: var(--space-sm);
 }
 
@@ -1796,7 +2096,11 @@ input[type=number]::-webkit-outer-spin-button {
   padding: 0;
 }
 
+<<<<<<< HEAD
 .pp-toggle-row+.pp-toggle-row {
+=======
+.pp-toggle-row + .pp-toggle-row {
+>>>>>>> origin/main
   border-top: 1px solid var(--border);
 }
 
@@ -2119,7 +2423,11 @@ input[type=number]::-webkit-outer-spin-button {
   text-transform: uppercase;
 }
 
+<<<<<<< HEAD
 .sc-tab+.sc-tab {
+=======
+.sc-tab + .sc-tab {
+>>>>>>> origin/main
   border-left: 1px solid var(--border);
 }
 
@@ -2958,8 +3266,12 @@ input[type=number]::-webkit-outer-spin-button {
    ═══════════════════════════════════════════════════════════════════════════ */
 
 .rp-fab {
+<<<<<<< HEAD
   display: none;
   /* visible only via mobile media query */
+=======
+  display: none;  /* visible only via mobile media query */
+>>>>>>> origin/main
 }
 
 
@@ -2967,11 +3279,16 @@ input[type=number]::-webkit-outer-spin-button {
    RESPONSIVE — Tablet & Phone (≤ 768px) — FINAL MOBILE POLISH
    ═══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
+<<<<<<< HEAD
 
   /* Allow vertical scroll on the full page for stacked layout */
   html,
   body,
   #root {
+=======
+  /* Allow vertical scroll on the full page for stacked layout */
+  html, body, #root {
+>>>>>>> origin/main
     overflow-y: auto;
     overflow-x: hidden;
     height: auto;
@@ -3051,7 +3368,10 @@ input[type=number]::-webkit-outer-spin-button {
     scrollbar-width: none;
     overflow: visible;
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
   .shell-topbar-pills::-webkit-scrollbar {
     display: none;
   }
@@ -3068,8 +3388,12 @@ input[type=number]::-webkit-outer-spin-button {
     cursor: pointer;
   }
 
+<<<<<<< HEAD
   button,
   [role="button"] {
+=======
+  button, [role="button"] {
+>>>>>>> origin/main
     min-height: 44px;
   }
 
@@ -3344,7 +3668,10 @@ input[type=number]::-webkit-outer-spin-button {
    RESPONSIVE — Small phone (≤ 430px)
    ══════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 430px) {
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
   /* Slightly tighter section spacing on very small screens */
   .mobile-section-gap {
     gap: var(--space-sm);
@@ -4106,7 +4433,10 @@ html[data-theme='light'] .info-keyword {
     opacity: 0;
     transform: translateY(-6px) scale(0.98);
   }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -4252,6 +4582,7 @@ html[data-theme='light'] .info-keyword {
   align-self: center;
 }
 
+<<<<<<< HEAD
 /* ══════════════════════════════════════════════════════════════════════════════
    REPORT UPLOAD — Upload Zone, Slide-in Panel, Badges
    ══════════════════════════════════════════════════════════════════════════════ */
@@ -4937,3 +5268,5 @@ html[data-theme='light'] .info-keyword {
 :root.light-mode .app-right-panel {
   box-shadow: -1px 0 3px rgba(0, 0, 0, 0.06);
 }
+=======
+>>>>>>> origin/main

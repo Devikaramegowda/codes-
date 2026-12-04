@@ -35,11 +35,17 @@ import {
   generate12LeadECG,
 } from '../ml/echonextResNet34';
 
+<<<<<<< HEAD
+=======
+const TREND_HISTORY_LENGTH = 60; // keep 60 seconds of history
+
+>>>>>>> origin/main
 export interface WaveformPoint {
   t: number;
   v: number;
 }
 
+<<<<<<< HEAD
 export interface RiskTrendPoint {
   t: number;
   score: number;
@@ -71,11 +77,14 @@ function saveStoredRiskTrend(trend: RiskTrendPoint[]) {
   }
 }
 
+=======
+>>>>>>> origin/main
 export type BPMode = 'ptt' | 'manual';
 
 export const FAI_CLAMP = { min: -190, max: -30, default: -80 };
 export const CAC_CLAMP = { min: 0, default: 0 };
 
+<<<<<<< HEAD
 /**
  * Computes deterministic disease-specific sub-scores from the validated patient input state.
  * This guarantees scores only change when relevant clinical/simulation inputs change,
@@ -212,11 +221,16 @@ function ageToRange(age: number): string {
   return '80+';
 }
 
+=======
+>>>>>>> origin/main
 export interface SimState {
   // ── Control Parameters (set by user via sliders / presets / randomize) ──────
   params: MockParams;
   activeProfile: ScenarioPreset | null;
+<<<<<<< HEAD
   lastActiveProfileId: string;
+=======
+>>>>>>> origin/main
   patientProfile: PatientProfileData;
   selectedCategory: PresetCategory | null;
 
@@ -233,9 +247,14 @@ export interface SimState {
   ecgBuffer: WaveformPoint[];
   ppgBuffer: WaveformPoint[];
 
+<<<<<<< HEAD
   // ── Trend History (recorded historical evaluations) ──────────────────────
   riskTrend: RiskTrendPoint[];
   clearRiskTrend: () => void;
+=======
+  // ── Trend History (last 60 samples) ───────────────────────────────────────
+  riskTrend: { t: number; score: number; band: string }[];
+>>>>>>> origin/main
 
   // ── Lab Report Values (manual entry) ─────────────────────────────────────
   labInputs: LabInputs;
@@ -263,6 +282,7 @@ export interface SimState {
   // ── EchoNext 1D ResNet-34 Deep Learning Slice ─────────────────────────────
   echonextResult: EchoNextInferenceResult;
 
+<<<<<<< HEAD
   // ── Report Upload State ────────────────────────────────────────────────────
   hsCRP: number;
   hba1c: number;
@@ -276,6 +296,8 @@ export interface SimState {
   uploadedReports: UploadedReport[];
   reportConflicts: ParameterConflict[];
 
+=======
+>>>>>>> origin/main
   // ── Actions ───────────────────────────────────────────────────────────────
   runEchoNext: () => void;
   setParams: (params: Partial<MockParams>) => void;
@@ -297,12 +319,15 @@ export interface SimState {
     ppgTriglycerides?: number,
     diseaseSubScores?: DiseaseSubScores
   ) => void;
+<<<<<<< HEAD
   setReportFields: (fields: ReportFields) => void;
   setUploadedReport: (report: UploadedReport | null) => void;
   setUploadedReports: (reports: UploadedReport[]) => void;
   setReportConflicts: (conflicts: ParameterConflict[]) => void;
   resolveReportConflict: (fieldKey: keyof ReportFields, selectedIndex: number) => void;
   clearReport: () => void;
+=======
+>>>>>>> origin/main
 }
 
 // Physiologically plausible random values within a specific category or across all
@@ -452,7 +477,10 @@ let waveformTicker = 0;
 export const useSimStore = create<SimState>((set, get) => ({
   params: { ...DEFAULT_PRESET.params },
   activeProfile: DEFAULT_PRESET,
+<<<<<<< HEAD
   lastActiveProfileId: DEFAULT_PRESET.id,
+=======
+>>>>>>> origin/main
   patientProfile: { ...DEFAULT_PRESET.patientProfile },
   selectedCategory: 'healthy',
   bpMode: 'ptt', // PTT-derived is default data source
@@ -462,6 +490,7 @@ export const useSimStore = create<SimState>((set, get) => ({
   sensorStatus: { ecg: 'simulated', ppg: 'simulated', bp: 'simulated', stress: 'simulated' },
   ecgBuffer: [],
   ppgBuffer: [],
+<<<<<<< HEAD
   riskTrend: loadStoredRiskTrend(),
 
   labInputs: { ...DEFAULT_LAB_INPUTS, trigsManuallySet: true },
@@ -476,6 +505,15 @@ export const useSimStore = create<SimState>((set, get) => ({
     DEFAULT_PRESET.labInputs?.fai ?? -82,
     DEFAULT_PRESET.labInputs?.cac ?? 0
   ),
+=======
+  riskTrend: [],
+
+  labInputs: { ...DEFAULT_LAB_INPUTS },
+  apoBPanel: calculateApoBPanel(DEFAULT_LAB_INPUTS),
+  fai: DEFAULT_PRESET.labInputs?.fai ?? -82,
+  cac: DEFAULT_PRESET.labInputs?.cac ?? 0,
+  diseaseSubScores: null,
+>>>>>>> origin/main
 
   // CVD-specific state
   activeDiseaseParams: null,
@@ -483,6 +521,7 @@ export const useSimStore = create<SimState>((set, get) => ({
   activeMechanismSteps: null,
   activeSeverity: null,
 
+<<<<<<< HEAD
   // Report upload state
   hsCRP: 0,
   hba1c: 0,
@@ -496,6 +535,8 @@ export const useSimStore = create<SimState>((set, get) => ({
   uploadedReports: [],
   reportConflicts: [],
 
+=======
+>>>>>>> origin/main
   // EchoNext 1D ResNet-34 Deep Learning Slice
   echonextResult: runEchoNextInference(
     generate12LeadECG({
@@ -534,6 +575,7 @@ export const useSimStore = create<SimState>((set, get) => ({
   setParams: (newParams) => {
     set((s) => {
       const isBPModified = newParams.systolic !== undefined || newParams.diastolic !== undefined;
+<<<<<<< HEAD
       const updatedParams = { ...s.params, ...newParams };
       const currentProfile = s.activeProfile;
       const nextScores = computeValidatedDiseaseSubScores(
@@ -567,6 +609,12 @@ export const useSimStore = create<SimState>((set, get) => ({
               ...(newParams.diastolic !== undefined ? { diastolic: newParams.diastolic } : {}),
             }
           : null,
+=======
+      return {
+        params: { ...s.params, ...newParams },
+        activeProfile: null, // manual edit clears profile selection
+        bpMode: isBPModified ? 'manual' : s.bpMode,
+>>>>>>> origin/main
       };
     });
     get().runEchoNext();
@@ -588,7 +636,11 @@ export const useSimStore = create<SimState>((set, get) => ({
         hdl: presetLab.hdl ?? (profile.category === 'healthy' ? 55 : 38),
         triglycerides: presetLab.triglycerides ?? (profile.category === 'healthy' ? 105 : 180),
         lpa: presetLab.lpa ?? defaultLpa,
+<<<<<<< HEAD
         trigsManuallySet: true, // Preset defines the validated baseline lab profile
+=======
+        trigsManuallySet: false, // reset manual flag on preset change
+>>>>>>> origin/main
       };
 
       // Build params with ecgRhythm for CVD scenarios
@@ -599,6 +651,7 @@ export const useSimStore = create<SimState>((set, get) => ({
 
       const faiVal = presetLab.fai ?? (profile.category === 'healthy' ? -82 : -65);
       const cacVal = presetLab.cac ?? (profile.category === 'healthy' ? 0 : 150);
+<<<<<<< HEAD
       const newApoBPanel = calculateApoBPanel(newLabInputs);
 
       const nextScores = computeValidatedDiseaseSubScores(
@@ -609,11 +662,14 @@ export const useSimStore = create<SimState>((set, get) => ({
         faiVal,
         cacVal
       );
+=======
+>>>>>>> origin/main
 
       return {
         params: newParams,
         patientProfile: { ...profile.patientProfile },
         activeProfile: profile,
+<<<<<<< HEAD
         lastActiveProfileId: profile.id,
         selectedCategory: profile.category,
         labInputs: newLabInputs,
@@ -621,6 +677,13 @@ export const useSimStore = create<SimState>((set, get) => ({
         fai: faiVal,
         cac: cacVal,
         diseaseSubScores: nextScores,
+=======
+        selectedCategory: profile.category,
+        labInputs: newLabInputs,
+        apoBPanel: calculateApoBPanel(newLabInputs),
+        fai: faiVal,
+        cac: cacVal,
+>>>>>>> origin/main
         // CVD-specific state
         activeDiseaseParams: profile.diseaseParameters ?? null,
         activeEcgRhythm: profile.ecgRhythm ?? 'sinus',
@@ -632,6 +695,7 @@ export const useSimStore = create<SimState>((set, get) => ({
   },
 
   setPatientProfile: (data) => {
+<<<<<<< HEAD
     set((s) => {
       const updatedProfile = { ...s.patientProfile, ...data };
       const nextScores = computeValidatedDiseaseSubScores(
@@ -647,6 +711,11 @@ export const useSimStore = create<SimState>((set, get) => ({
         diseaseSubScores: nextScores,
       };
     });
+=======
+    set((s) => ({
+      patientProfile: { ...s.patientProfile, ...data },
+    }));
+>>>>>>> origin/main
   },
 
   setSelectedCategory: (category) => {
@@ -661,6 +730,7 @@ export const useSimStore = create<SimState>((set, get) => ({
     set({ pttDerivedBP: result });
   },
 
+<<<<<<< HEAD
   clearRiskTrend: () => {
     saveStoredRiskTrend([]);
     set({ riskTrend: [] });
@@ -668,11 +738,16 @@ export const useSimStore = create<SimState>((set, get) => ({
 
   randomize: () => {
     const { selectedCategory, patientProfile, labInputs, fai: currentFai, cac: currentCac } = get();
+=======
+  randomize: () => {
+    const { selectedCategory, patientProfile, labInputs } = get();
+>>>>>>> origin/main
     const { params, profilePatch, labPatch, fai: randFai, cac: randCac } = randomizeParamsForCategory(selectedCategory);
 
     const newLabInputs: LabInputs = {
       ...labInputs,
       ...labPatch,
+<<<<<<< HEAD
       trigsManuallySet: true,
     };
     const newApoB = calculateApoBPanel(newLabInputs);
@@ -697,18 +772,35 @@ export const useSimStore = create<SimState>((set, get) => ({
       fai: finalFai,
       cac: finalCac,
       diseaseSubScores: nextScores,
+=======
+      trigsManuallySet: false,
+    };
+
+    set((s) => ({
+      params,
+      patientProfile: { ...patientProfile, ...profilePatch },
+      labInputs: newLabInputs,
+      apoBPanel: calculateApoBPanel(newLabInputs),
+      fai: randFai ?? s.fai,
+      cac: randCac ?? s.cac,
+>>>>>>> origin/main
       activeProfile: null,
       // Clear CVD-specific state on randomize
       activeDiseaseParams: null,
       activeEcgRhythm: 'sinus',
       activeMechanismSteps: null,
       activeSeverity: null,
+<<<<<<< HEAD
     });
+=======
+    }));
+>>>>>>> origin/main
   },
 
   setFai: (val: number) => {
     const clamped = Math.max(FAI_CLAMP.min, Math.min(FAI_CLAMP.max, val));
     set((s) => {
+<<<<<<< HEAD
       const nextScores = computeValidatedDiseaseSubScores(
         s.params,
         s.patientProfile,
@@ -735,12 +827,28 @@ export const useSimStore = create<SimState>((set, get) => ({
             }
           : {}),
       };
+=======
+      const nextScores = s.snapshot
+        ? computeDiseaseSubScores({
+            ...s.snapshot,
+            ...s.patientProfile,
+            fai: clamped,
+            cac: s.cac,
+            ldl: s.apoBPanel.ldl,
+            nonHDL: s.apoBPanel.nonHDL,
+            apoB: s.apoBPanel.apoB,
+            apoBApoa1Ratio: s.labInputs.hdl > 0 ? s.apoBPanel.apoB / (s.labInputs.hdl * 2) : undefined,
+          })
+        : s.diseaseSubScores;
+      return { fai: clamped, diseaseSubScores: nextScores };
+>>>>>>> origin/main
     });
   },
 
   setCac: (val: number) => {
     const clamped = Math.max(CAC_CLAMP.min, val);
     set((s) => {
+<<<<<<< HEAD
       const nextScores = computeValidatedDiseaseSubScores(
         s.params,
         s.patientProfile,
@@ -767,6 +875,21 @@ export const useSimStore = create<SimState>((set, get) => ({
             }
           : {}),
       };
+=======
+      const nextScores = s.snapshot
+        ? computeDiseaseSubScores({
+            ...s.snapshot,
+            ...s.patientProfile,
+            fai: s.fai,
+            cac: clamped,
+            ldl: s.apoBPanel.ldl,
+            nonHDL: s.apoBPanel.nonHDL,
+            apoB: s.apoBPanel.apoB,
+            apoBApoa1Ratio: s.labInputs.hdl > 0 ? s.apoBPanel.apoB / (s.labInputs.hdl * 2) : undefined,
+          })
+        : s.diseaseSubScores;
+      return { cac: clamped, diseaseSubScores: nextScores };
+>>>>>>> origin/main
     });
   },
 
@@ -803,6 +926,7 @@ export const useSimStore = create<SimState>((set, get) => ({
         ...clamped,
         trigsManuallySet: manualTrig ? true : s.labInputs.trigsManuallySet,
       };
+<<<<<<< HEAD
       const newApoBPanel = calculateApoBPanel(newLabInputs);
 
       const nextScores = computeValidatedDiseaseSubScores(
@@ -839,11 +963,21 @@ export const useSimStore = create<SimState>((set, get) => ({
               },
             }
           : {}),
+=======
+
+      return {
+        labInputs: newLabInputs,
+        apoBPanel: calculateApoBPanel(newLabInputs),
+>>>>>>> origin/main
       };
     });
   },
 
+<<<<<<< HEAD
   updatePipelineData: (snapshot, risk, status, ecgWaveform, ppgWaveform, ppgTriglycerides, _unusedDiseaseSubScores) => {
+=======
+  updatePipelineData: (snapshot, risk, status, ecgWaveform, ppgWaveform, ppgTriglycerides, diseaseSubScores) => {
+>>>>>>> origin/main
     const now = Date.now();
     const newECG: WaveformPoint[] = ecgWaveform.slice(0, 100).map((v, i) => ({
       t: waveformTicker * 100 + i,
@@ -856,6 +990,7 @@ export const useSimStore = create<SimState>((set, get) => ({
     waveformTicker++;
 
     set((s) => {
+<<<<<<< HEAD
       // Update risk history responsibly (no duplicate spamming, real scenario changes, waiting intervals)
       const currentScore = Math.round(risk.score);
       const currentScenarioId = s.activeProfile?.id ?? (s.activeProfile ? 'preset' : 'custom');
@@ -934,6 +1069,17 @@ export const useSimStore = create<SimState>((set, get) => ({
             }
           }
         }
+=======
+      let labInputs = s.labInputs;
+      let apoBPanel = s.apoBPanel;
+      if (!s.labInputs.trigsManuallySet && ppgTriglycerides !== undefined) {
+        const clamped = Math.max(
+          LAB_CLAMPS.triglycerides.min,
+          Math.min(LAB_CLAMPS.triglycerides.max, Math.round(ppgTriglycerides))
+        );
+        labInputs = { ...s.labInputs, triglycerides: clamped };
+        apoBPanel = calculateApoBPanel(labInputs);
+>>>>>>> origin/main
       }
 
       return {
@@ -942,6 +1088,7 @@ export const useSimStore = create<SimState>((set, get) => ({
         sensorStatus: status,
         ecgBuffer: [...s.ecgBuffer, ...newECG].slice(-300),
         ppgBuffer: [...s.ppgBuffer, ...newPPG].slice(-150),
+<<<<<<< HEAD
         riskTrend: nextTrend,
         diseaseSubScores: s.diseaseSubScores,
       };
@@ -1127,4 +1274,16 @@ export const useSimStore = create<SimState>((set, get) => ({
     // Restore the scenario preset it was on
     get().applyProfile(targetProfileId);
   },
+=======
+        riskTrend: [
+          ...s.riskTrend,
+          { t: now, score: risk.score, band: risk.band },
+        ].slice(-TREND_HISTORY_LENGTH),
+        labInputs,
+        apoBPanel,
+        diseaseSubScores: diseaseSubScores ?? s.diseaseSubScores,
+      };
+    });
+  },
+>>>>>>> origin/main
 }));

@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import { useWorkbenchContext } from '../../portal/workbenchContext';
+=======
+>>>>>>> origin/main
 /**
  * MobileTabBar — Bottom navigation for mobile (<768px)
  * =====================================================
@@ -71,6 +74,7 @@ const IconHeart = (
   </svg>
 );
 
+<<<<<<< HEAD
 const IconReport = (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
     <path d="M14 3H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2z" />
@@ -92,6 +96,12 @@ const TABS: TabItem[] = [
   { id: 'waveforms',  label: 'Waveforms',  icon: IconWaveform },
   { id: 'profile',    label: 'Patient',    icon: IconPatient },
   { id: 'report',     label: 'Report',     icon: IconReport },
+=======
+const TABS: TabItem[] = [
+  { id: 'dashboard',  label: 'Dashboard',  icon: IconDashboard },
+  { id: 'waveforms',  label: 'Waveforms',  icon: IconWaveform },
+  { id: 'profile',    label: 'Patient',    icon: IconPatient },
+>>>>>>> origin/main
   { id: 'riskengine', label: 'Risk',       icon: IconRisk },
   { id: 'fusion',     label: 'Fusion',     icon: IconHeart },
   { id: 'healthytip', label: 'Healthy',    icon: IconHeart },
@@ -106,10 +116,16 @@ interface MobileTabBarProps {
 }
 
 export function MobileTabBar({ activeTabId, onTabChange }: MobileTabBarProps) {
+<<<<<<< HEAD
   const allowedNav = useWorkbenchContext(s => s.allowedNav);
   return (
     <nav className="mobile-tab-bar" aria-label="Mobile navigation">
       {TABS.filter(tab => !allowedNav || allowedNav.includes(tab.id)).map(tab => (
+=======
+  return (
+    <nav className="mobile-tab-bar" aria-label="Mobile navigation">
+      {TABS.map(tab => (
+>>>>>>> origin/main
         <button
           key={tab.id}
           type="button"

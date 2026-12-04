@@ -95,6 +95,7 @@ function RiskArcGauge({ score, band }: { score: number; band: string }) {
 // ── Section 3: Contributions ─────────────────────────────────────────────────
 
 const CONTRIB_ROWS: { key: keyof import('../../riskEngine').RiskContributions; label: string; isComposite?: boolean }[] = [
+<<<<<<< HEAD
   { key: 'bloodPressure', label: 'Blood Pressure (BP)' },
   { key: 'heartRate', label: 'Heart Rate (HR)' },
   { key: 'hrv', label: 'Heart Rate Variability (HRV)' },
@@ -105,6 +106,18 @@ const CONTRIB_ROWS: { key: keyof import('../../riskEngine').RiskContributions; l
   { key: 'smoking', label: 'Smoking' },
   { key: 'totalCholesterol', label: 'Total Cholesterol (TC) (est.)' },
   { key: 'triglycerides', label: 'Triglycerides (TG) (est.)' },
+=======
+  { key: 'bloodPressure',    label: 'BP' },
+  { key: 'heartRate',        label: 'HR' },
+  { key: 'hrv',              label: 'HRV' },
+  { key: 'stress',           label: 'Stress' },
+  { key: 'qtInterval',       label: 'QTc' },
+  { key: 'stSegment',        label: 'ST-Seg' },
+  { key: 'apoB',             label: 'Metabolic-Vascular', isComposite: true },
+  { key: 'smoking',          label: 'Smoking' },
+  { key: 'totalCholesterol', label: 'TC (est.)' },
+  { key: 'triglycerides',    label: 'TG (est.)' },
+>>>>>>> origin/main
 ];
 
 const CONTRIB_COLORS = [
@@ -220,7 +233,11 @@ function ContributionsSection() {
       </div>
 
       <div className="rp-contrib-footnote">
+<<<<<<< HEAD
         * Weighted contribution points toward 0–100 Coronary Artery Disease (CAD) Risk Score
+=======
+        * Weighted contribution points toward 0–100 CAD Risk Score
+>>>>>>> origin/main
       </div>
     </div>
   );
@@ -238,12 +255,17 @@ export function CardiacReadouts() {
   const qtcLabel = snapshot.qtcBazett > 450 ? 'PROLONGED' : 'NORMAL';
   const qtcTagColor = snapshot.qtcBazett > 450 ? 'var(--risk-moderate)' : undefined;
 
+<<<<<<< HEAD
   const stLabel = Math.abs(snapshot.stSegment) > 0.1 ? 'DEVIATED' : 'ISOELECTRIC (NORMAL)';
+=======
+  const stLabel = Math.abs(snapshot.stSegment) > 0.1 ? 'DEVIATED' : 'ISOELECTRIC';
+>>>>>>> origin/main
   const stTagColor = Math.abs(snapshot.stSegment) > 0.1 ? 'var(--risk-moderate)' : undefined;
 
   const bpInfo = classifyBP(snapshot.systolic, snapshot.diastolic);
 
   // Dynamic rhythm tag based on active ECG rhythm
+<<<<<<< HEAD
   let rhythmTag = 'NORMAL SINUS RHYTHM (NSR)';
   let rhythmTagColor: string | undefined;
   if (activeEcgRhythm === 'afib') {
@@ -251,6 +273,15 @@ export function CardiacReadouts() {
     rhythmTagColor = 'var(--risk-high)';
   } else if (activeEcgRhythm === 'sinus-tachycardia') {
     rhythmTag = 'SINUS TACHYCARDIA';
+=======
+  let rhythmTag = 'NSR';
+  let rhythmTagColor: string | undefined;
+  if (activeEcgRhythm === 'afib') {
+    rhythmTag = 'AF';
+    rhythmTagColor = 'var(--risk-high)';
+  } else if (activeEcgRhythm === 'sinus-tachycardia') {
+    rhythmTag = 'SINUS TACHY';
+>>>>>>> origin/main
     rhythmTagColor = 'var(--risk-moderate)';
   }
 
@@ -273,6 +304,7 @@ export function CardiacReadouts() {
     tagColor?: string;
     valueColor?: string;
   }[] = [
+<<<<<<< HEAD
       {
         label: 'BLOOD PRESSURE (BP)',
         value: `${snapshot.systolic}/${snapshot.diastolic} mmHg`,
@@ -307,6 +339,42 @@ export function CardiacReadouts() {
         valueColor: spo2Color,
       },
     ];
+=======
+    {
+      label: 'BLOOD PRESSURE',
+      value: `${snapshot.systolic}/${snapshot.diastolic} mmHg`,
+      tag: bpInfo.shortLabel.toUpperCase(),
+      tagColor: bpInfo.color,
+    },
+    {
+      label: 'HEART RATE',
+      value: `${snapshot.heartRate} BPM`,
+      tag: rhythmTag,
+      tagColor: rhythmTagColor,
+    },
+    {
+      label: 'QTC BAZETT',
+      value: `${snapshot.qtcBazett} ms`,
+      tag: qtcLabel,
+      tagColor: qtcTagColor,
+    },
+    {
+      label: 'ST SEGMENT',
+      value: `${snapshot.stSegment.toFixed(2)} mV`,
+      tag: stLabel,
+      tagColor: stTagColor,
+    },
+    {
+      label: 'PULSE TRANSIT',
+      value: `${snapshot.pulseTransitTime} ms`,
+    },
+    {
+      label: 'SPO₂ (OPTICAL)',
+      value: spo2Value,
+      valueColor: spo2Color,
+    },
+  ];
+>>>>>>> origin/main
 
   return (
     <div className="rp-cardiac-readouts">
@@ -339,8 +407,13 @@ export function CardiacReadouts() {
 
 export function MobileRiskBadge({ onTap }: { onTap: () => void }) {
   const riskResult = useSimStore(s => s.riskResult);
+<<<<<<< HEAD
   const band = riskResult?.band ?? 'Low';
   const color = getRiskColor(band);
+=======
+  const score = riskResult?.score ?? 0;
+  const band = riskResult?.band ?? 'Low';
+>>>>>>> origin/main
 
   return (
     <button
@@ -348,6 +421,7 @@ export function MobileRiskBadge({ onTap }: { onTap: () => void }) {
       className="rp-fab"
       onClick={onTap}
       aria-label="Open risk panel"
+<<<<<<< HEAD
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -361,6 +435,10 @@ export function MobileRiskBadge({ onTap }: { onTap: () => void }) {
     >
       <span style={{ width: '7px', height: '7px', borderRadius: '50%', backgroundColor: color }} />
       <span>{band} Risk</span>
+=======
+    >
+      {score}
+>>>>>>> origin/main
     </button>
   );
 }
@@ -482,7 +560,11 @@ function DiseaseSpecificRiskSection() {
       <span
         className="rp-section-label"
         style={{
+<<<<<<< HEAD
           fontSize: 10,
+=======
+          fontSize: 9,
+>>>>>>> origin/main
           textTransform: 'uppercase',
           color: 'var(--text-tertiary)',
           letterSpacing: '0.08em',
@@ -583,7 +665,11 @@ function DiseaseSpecificRiskSection() {
       {/* Footnote below all 5 rows: 9px --t4 */}
       <div
         style={{
+<<<<<<< HEAD
           fontSize: 10,
+=======
+          fontSize: 9,
+>>>>>>> origin/main
           color: 'var(--text-tertiary)',
           marginTop: 10,
           lineHeight: 1.4,
@@ -609,11 +695,16 @@ export function RightPanelContent() {
     <div className="rp-content">
       {/* ── Section 1: CAD Risk Score ──────────────────────────────── */}
       <section className="rp-section rp-section-gauge">
+<<<<<<< HEAD
         <span className="rp-section-label">CORONARY ARTERY DISEASE (CAD) RISK SCORE</span>
+=======
+        <span className="rp-section-label">CAD RISK SCORE</span>
+>>>>>>> origin/main
         <RiskArcGauge score={score} band={band} />
         <span className="rp-confidence tabular-nums">
           Confidence: {Math.round(lipidConf * 100)}%
         </span>
+<<<<<<< HEAD
         {/* Risk Score Meaning Summary */}
         <div
           style={{
@@ -645,6 +736,8 @@ export function RightPanelContent() {
             <div style={{ display: 'flex', justifyContent: 'space-between' }}><span>81–100</span><span>Critical</span></div>
           </div>
         </div>
+=======
+>>>>>>> origin/main
       </section>
 
       {/* ── Section 1b: Disease-Specific Risk ──────────────────────── */}

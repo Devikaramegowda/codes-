@@ -41,15 +41,23 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
   })));
 
   const [openCategory, setOpenCategory] = useState<PresetCategory | 'scenario' | null>(null);
+<<<<<<< HEAD
   const dropdownRef = useRef<HTMLDivElement>(null);
+=======
+  const containerRef = useRef<HTMLDivElement>(null);
+>>>>>>> origin/main
 
   // Close dropdown on outside click or ESC key
   useEffect(() => {
     if (!openCategory) return;
 
     const handleOutsideClick = (e: MouseEvent | TouchEvent) => {
+<<<<<<< HEAD
       if (e instanceof MouseEvent && e.button !== 0) return;
       if (dropdownRef.current && e.target instanceof Node && !dropdownRef.current.contains(e.target)) {
+=======
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+>>>>>>> origin/main
         setOpenCategory(null);
       }
     };
@@ -71,8 +79,13 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
     };
   }, [openCategory]);
 
+<<<<<<< HEAD
   const toggleDropdown = () => {
     setOpenCategory(prev => (prev !== null ? null : 'scenario'));
+=======
+  const toggleCategory = (catId: PresetCategory | 'scenario') => {
+    setOpenCategory(prev => (prev === catId ? null : catId));
+>>>>>>> origin/main
   };
 
   const handleSelectScenarioCategory = (catId: PresetCategory) => {
@@ -82,11 +95,17 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
 
   const handleSelectScenario = (preset: ScenarioPreset) => {
     applyProfile(preset.id);
+<<<<<<< HEAD
     setOpenCategory(null);
   };
 
   const isDropdownOpen = openCategory !== null;
 
+=======
+    setOpenCategory('scenario');
+  };
+
+>>>>>>> origin/main
   const currentActiveCategory = activeProfile?.category ?? selectedCategory ?? 'healthy';
   const activeCategoryPresets = openCategory && openCategory !== 'scenario'
     ? SCENARIO_PRESETS.filter(p => p.category === openCategory)
@@ -94,6 +113,10 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
 
   return (
     <div
+<<<<<<< HEAD
+=======
+      ref={containerRef}
+>>>>>>> origin/main
       className="scenario-preset-bar-root flex items-center gap-3 py-1"
     >
       <div
@@ -104,34 +127,56 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
           position: 'relative',
         }}
       >
+<<<<<<< HEAD
         <div ref={dropdownRef} className="relative category-dropdown-container">
+=======
+        <div className="relative category-dropdown-container">
+>>>>>>> origin/main
           <MagneticButton distance={0.15}>
             <button
               type="button"
               id="scenario-dropdown-trigger"
+<<<<<<< HEAD
               onClick={toggleDropdown}
               aria-haspopup="true"
               aria-expanded={isDropdownOpen}
+=======
+              onClick={() => toggleCategory('scenario')}
+              aria-haspopup="true"
+              aria-expanded={openCategory === 'scenario'}
+>>>>>>> origin/main
               className={`scenario-category-btn px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer outline-none flex items-center gap-2 ${
                 currentActiveCategory
                   ? 'bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)] border border-transparent'
               }`}
               style={{
+<<<<<<< HEAD
                 boxShadow: isDropdownOpen ? '0 0 0 1px var(--border)' : undefined,
+=======
+                boxShadow: openCategory === 'scenario' ? '0 0 0 1px var(--border)' : undefined,
+>>>>>>> origin/main
               }}
             >
               <span>Scenario</span>
               <span
                 className="text-[10px] opacity-80 shrink-0 transition-transform duration-200"
+<<<<<<< HEAD
                 style={{ transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+=======
+                style={{ transform: openCategory === 'scenario' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+>>>>>>> origin/main
               >
                 ▼
               </span>
             </button>
           </MagneticButton>
 
+<<<<<<< HEAD
           {isDropdownOpen && (
+=======
+          {(openCategory === 'scenario' || PRESET_CATEGORIES.some(cat => cat.id === openCategory)) && (
+>>>>>>> origin/main
             <div
               role="menu"
               aria-label="Scenario categories"
@@ -219,6 +264,7 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
           )}
         </div>
       </div>
+<<<<<<< HEAD
 
       {/* ── FIX 4: Active Scenario Display Pill ── */}
       <div
@@ -235,6 +281,8 @@ export function ScenarioPresetBar({ onLabReport }: ScenarioPresetBarProps) {
           {activeProfile?.name ?? 'Healthy — Baseline'}
         </span>
       </div>
+=======
+>>>>>>> origin/main
     </div>
   );
 }

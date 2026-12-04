@@ -1,10 +1,14 @@
+<<<<<<< HEAD
 /// <reference types="vite/client" />
 
+=======
+>>>>>>> origin/main
 // Allow CSS modules and plain CSS imports in TypeScript
 declare module '*.css' {
   const content: Record<string, string>;
   export default content;
 }
+<<<<<<< HEAD
 
 interface ImportMetaEnv {
   readonly VITE_ANTHROPIC_API_KEY?: string;
@@ -14,3 +18,5 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+=======
+>>>>>>> origin/main

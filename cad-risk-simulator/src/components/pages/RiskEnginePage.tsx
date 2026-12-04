@@ -32,42 +32,66 @@ interface BreakdownRow {
 const BREAKDOWN_ROWS: BreakdownRow[] = [
   {
     key: 'heartRate',
+<<<<<<< HEAD
     label: 'Heart Rate (HR)',
+=======
+    label: 'HR',
+>>>>>>> origin/main
     weightKey: 'heartRate',
     getValue: (s) => s ? `${s.heartRate} bpm` : '—',
     getNormalized: (r) => r?.rawContributions?.heartRate ?? 0,
   },
   {
     key: 'hrv',
+<<<<<<< HEAD
     label: 'Heart Rate Variability (HRV)',
+=======
+    label: 'HRV',
+>>>>>>> origin/main
     weightKey: 'hrv',
     getValue: (s) => s ? `${s.hrv} ms` : '—',
     getNormalized: (r) => r?.rawContributions?.hrv ?? 0,
   },
   {
     key: 'stress',
+<<<<<<< HEAD
     label: 'Physiological Stress Index',
+=======
+    label: 'Stress',
+>>>>>>> origin/main
     weightKey: 'stress',
     getValue: (s) => s ? `${Math.round(s.stressScore)}` : '—',
     getNormalized: (r) => r?.rawContributions?.stress ?? 0,
   },
   {
     key: 'qtInterval',
+<<<<<<< HEAD
     label: 'Corrected QT Interval (QTc)',
+=======
+    label: 'QTc',
+>>>>>>> origin/main
     weightKey: 'qtInterval',
     getValue: (s) => s ? `${s.qtcBazett} ms` : '—',
     getNormalized: (r) => r?.rawContributions?.qtInterval ?? 0,
   },
   {
     key: 'stSegment',
+<<<<<<< HEAD
     label: 'ST Segment Deviation',
+=======
+    label: 'ST-Segment',
+>>>>>>> origin/main
     weightKey: 'stSegment',
     getValue: (s) => s ? `${s.stSegment.toFixed(2)} mV` : '—',
     getNormalized: (r) => r?.rawContributions?.stSegment ?? 0,
   },
   {
     key: 'metabolicVascular',
+<<<<<<< HEAD
     label: 'Metabolic-Vascular ∑(Blood Pressure + Triglycerides + Cholesterol + ApoB)',
+=======
+    label: 'Metabolic-Vascular ∑(BP+TG+Chol+ApoB)',
+>>>>>>> origin/main
     weightKey: 'apoB',
     getValue: (s) => {
       if (!s) return '—';
@@ -89,7 +113,11 @@ export function RiskEnginePage() {
     <div className="re-page">
       {/* ── Header ───────────────────────────────────────────────── */}
       <div className="re-page-header">
+<<<<<<< HEAD
         <h1 className="re-page-title">CORONARY ARTERY DISEASE (CAD) RISK ENGINE</h1>
+=======
+        <h1 className="re-page-title">CAD RISK ENGINE</h1>
+>>>>>>> origin/main
         <p className="re-page-subtitle">
           Weighted composite model — rule-based, INTERHEART-referenced
         </p>

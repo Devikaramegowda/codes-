@@ -4,7 +4,11 @@
  * Defines coherent combination scenarios under three parent categories:
  *   1. "Healthy"
  *   2. "Coronary Artery Disease (CAD)"
+<<<<<<< HEAD
  *   3. "Other CVD"
+=======
+ *   3. "Cardiovascular Disease (CVD)"
+>>>>>>> origin/main
  *
  * Each preset sets BOTH sensor parameters (MockParams) AND Patient Profile fields
  * (PatientProfileData) simultaneously so that physiological and clinical risk factors
@@ -21,7 +25,11 @@ export type PresetCategory = 'healthy' | 'cad' | 'cvd';
 export interface ScenarioPreset {
   id: string;
   category: PresetCategory;
+<<<<<<< HEAD
   categoryName: string; // "Healthy" | "Coronary Artery Disease (CAD)" | "Other CVD"
+=======
+  categoryName: string; // "Healthy" | "Coronary Artery Disease (CAD)" | "Cardiovascular Disease (CVD)"
+>>>>>>> origin/main
   name: string;
   shortName: string;
   emoji: string;
@@ -61,8 +69,13 @@ export const PRESET_CATEGORIES: { id: PresetCategory; label: string; shortLabel:
   },
   {
     id: 'cvd',
+<<<<<<< HEAD
     label: 'Other CVD',
     shortLabel: 'Other CVD',
+=======
+    label: 'Cardiovascular Disease (CVD)',
+    shortLabel: 'CVD',
+>>>>>>> origin/main
     description: 'Stroke, peripheral artery disease, heart failure, and arrhythmia scenarios beyond coronary artery disease',
   },
 ];
@@ -432,11 +445,19 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     },
   },
 
+<<<<<<< HEAD
   // ── Category 3: Other CVD ──────────────────────────────────────────────────
   {
     id: 'cvd-ischemic-stroke',
     category: 'cvd',
     categoryName: 'Other CVD',
+=======
+  // ── Category 3: Cardiovascular Disease (CVD) ──────────────────────────────
+  {
+    id: 'cvd-ischemic-stroke',
+    category: 'cvd',
+    categoryName: 'Cardiovascular Disease (CVD)',
+>>>>>>> origin/main
     name: 'CVD — Ischemic Stroke',
     shortName: 'Ischemic Stroke',
     emoji: '🧠',
@@ -499,7 +520,11 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
   {
     id: 'cvd-hemorrhagic-stroke',
     category: 'cvd',
+<<<<<<< HEAD
     categoryName: 'Other CVD',
+=======
+    categoryName: 'Cardiovascular Disease (CVD)',
+>>>>>>> origin/main
     name: 'CVD — Hemorrhagic Stroke',
     shortName: 'Hemorrhagic Stroke',
     emoji: '🩸',
@@ -565,7 +590,11 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
   {
     id: 'cvd-pad',
     category: 'cvd',
+<<<<<<< HEAD
     categoryName: 'Other CVD',
+=======
+    categoryName: 'Cardiovascular Disease (CVD)',
+>>>>>>> origin/main
     name: 'CVD — Peripheral Artery Disease',
     shortName: 'PAD',
     emoji: '🦵',
@@ -631,7 +660,11 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
   {
     id: 'cvd-heart-failure',
     category: 'cvd',
+<<<<<<< HEAD
     categoryName: 'Other CVD',
+=======
+    categoryName: 'Cardiovascular Disease (CVD)',
+>>>>>>> origin/main
     name: 'CVD — Heart Failure (HFrEF)',
     shortName: 'Heart Failure',
     emoji: '💔',
@@ -700,7 +733,11 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
   {
     id: 'cvd-atrial-fibrillation',
     category: 'cvd',
+<<<<<<< HEAD
     categoryName: 'Other CVD',
+=======
+    categoryName: 'Cardiovascular Disease (CVD)',
+>>>>>>> origin/main
     name: 'CVD — Atrial Fibrillation',
     shortName: 'Atrial Fib',
     emoji: '⚡',

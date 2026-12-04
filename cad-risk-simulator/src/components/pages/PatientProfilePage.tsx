@@ -50,7 +50,11 @@ function PillToggleGroup<T extends string>({
     <div className="pp-pill-group">
       {options.map(opt => (
         <button
+<<<<<<< HEAD
           key={`${opt.value}-${opt.label}`}
+=======
+          key={opt.value}
+>>>>>>> origin/main
           type="button"
           className={`pp-pill-btn${value === opt.value ? ' pp-pill-active' : ''}`}
           onClick={() => onChange(opt.value)}
@@ -263,7 +267,11 @@ export function PatientProfilePage() {
 
         {/* BMI — auto-calculated */}
         <div className="pp-field-row">
+<<<<<<< HEAD
           <label className="pp-field-label">BODY MASS INDEX (BMI) (AUTO)</label>
+=======
+          <label className="pp-field-label">BMI (AUTO)</label>
+>>>>>>> origin/main
           <span className="pp-bmi-value">{bmiDisplay}<span className="pp-bmi-unit"> kg/m²</span></span>
         </div>
         <p className="pp-ref-note">18.5–22.9 healthy · Regency Healthcare</p>
@@ -350,14 +358,22 @@ export function PatientProfilePage() {
           onChange={v => update('hypertensionHistory', v)}
         />
         <YesNoToggle
+<<<<<<< HEAD
           label="Family History of Coronary Artery Disease (CAD)"
+=======
+          label="Family History of CAD"
+>>>>>>> origin/main
           checked={patientProfile.familyHistoryCAD}
           onChange={v => update('familyHistoryCAD', v)}
         />
         <YesNoToggle
           label="Abdominal Obesity"
           checked={parseFloat(bmiDisplay) >= 25}
+<<<<<<< HEAD
           onChange={() => {/* derived from BMI — visual only */ }}
+=======
+          onChange={() => {/* derived from BMI — visual only */}}
+>>>>>>> origin/main
         />
       </CollapsibleSection>
 
@@ -393,7 +409,11 @@ export function PatientProfilePage() {
               { value: 'typical' as const, label: 'High' },
             ]}
             value={patientProfile.chestPain}
+<<<<<<< HEAD
             onChange={() => {/* Stress is visual-only mapping */ }}
+=======
+            onChange={() => {/* Stress is visual-only mapping */}}
+>>>>>>> origin/main
           />
         </div>
       </CollapsibleSection>

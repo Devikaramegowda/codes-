@@ -45,7 +45,11 @@ export function ApoBCard() {
     <div id="readout-apob" className="panel-card-alt flex flex-col justify-between" style={{ padding: 'var(--space-md)' }}>
       {/* Header row */}
       <div className="flex items-center justify-between">
+<<<<<<< HEAD
         <span className="eyebrow-label">Apolipoprotein B (ApoB) (est.)</span>
+=======
+        <span className="eyebrow-label">ApoB (est.)</span>
+>>>>>>> origin/main
         <span
           style={{
             fontSize: 9,
@@ -93,7 +97,11 @@ export function ApoBCard() {
         {/* Non-HDL-C */}
         <div className="flex items-center justify-between">
           <span className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
+<<<<<<< HEAD
             Non-HDL Cholesterol (Non-HDL-C)
+=======
+            Non-HDL-C
+>>>>>>> origin/main
           </span>
           <span className="text-[11px] font-medium tabular-nums" style={{ color: 'var(--text-primary)' }}>
             {nonHDL.toFixed(0)} mg/dL
@@ -103,7 +111,11 @@ export function ApoBCard() {
         {/* LDL-C (Friedewald) */}
         <div className="flex items-center justify-between">
           <span className="text-[10px]" style={{ color: 'var(--text-tertiary)' }}>
+<<<<<<< HEAD
             LDL Cholesterol (LDL-C) (Friedewald)
+=======
+            LDL-C (Friedewald)
+>>>>>>> origin/main
           </span>
           <span
             className="text-[11px] font-medium tabular-nums"
@@ -118,7 +130,11 @@ export function ApoBCard() {
         {/* Inputs used */}
         <div className="flex items-center justify-between" style={{ marginTop: 2 }}>
           <span className="text-[9px]" style={{ color: 'var(--text-tertiary)' }}>
+<<<<<<< HEAD
             Total Cholesterol {labInputs.totalCholesterol} · HDL {labInputs.hdl} · Triglycerides {labInputs.triglycerides}
+=======
+            TC {labInputs.totalCholesterol} · HDL {labInputs.hdl} · TG {labInputs.triglycerides}
+>>>>>>> origin/main
             {labInputs.trigsManuallySet ? ' (lab)' : ' (PPG est.)'}
           </span>
         </div>

@@ -16,9 +16,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useSimStore } from '../../store/simStore';
 import { useShallow } from 'zustand/react/shallow';
+<<<<<<< HEAD
 import { FaiCard, CacCard } from '../Dashboard/CtBiomarkerCards';
 import { ReportUploadZone } from '../ReportUpload/ReportUploadZone';
 import { ReportAppliedBadge } from '../ReportUpload/ReportAppliedBadge';
+=======
+>>>>>>> origin/main
 
 // ── Lab Field — manual (slider + input synced) ──────────────────────────────
 
@@ -248,6 +251,7 @@ export function LabReportPage() {
     <div className="lr-page">
       {/* Header */}
       <div className="lr-page-header">
+<<<<<<< HEAD
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
           <h1 className="lr-page-title">LAB REPORT VALUES</h1>
           <ReportAppliedBadge />
@@ -270,6 +274,12 @@ export function LabReportPage() {
         <FaiCard />
         <CacCard />
       </div>
+=======
+        <h1 className="lr-page-title">LAB REPORT VALUES</h1>
+        <p className="lr-page-subtitle">Manual entry — overrides PPG estimates where available</p>
+      </div>
+
+>>>>>>> origin/main
       {/* Two-column grid */}
       <div className="lr-grid">
         {/* ── Left Column: Manual Entry ───────────────────────────── */}
@@ -279,7 +289,11 @@ export function LabReportPage() {
           </div>
 
           <LabField
+<<<<<<< HEAD
             label="TOTAL CHOLESTEROL (TC)"
+=======
+            label="TOTAL CHOLESTEROL"
+>>>>>>> origin/main
             value={labInputs.totalCholesterol}
             min={100} max={400} step={1}
             unit="mg/dL"
@@ -287,7 +301,11 @@ export function LabReportPage() {
             onChange={v => setLabInputs({ totalCholesterol: v })}
           />
           <LabField
+<<<<<<< HEAD
             label="HDL CHOLESTEROL (HDL-C)"
+=======
+            label="HDL-C"
+>>>>>>> origin/main
             value={labInputs.hdl}
             min={20} max={100} step={1}
             unit="mg/dL"
@@ -295,7 +313,11 @@ export function LabReportPage() {
             onChange={v => setLabInputs({ hdl: v })}
           />
           <LabField
+<<<<<<< HEAD
             label="TRIGLYCERIDES (TG)"
+=======
+            label="TRIGLYCERIDES"
+>>>>>>> origin/main
             value={labInputs.triglycerides}
             min={30} max={600} step={1}
             unit="mg/dL"
@@ -304,7 +326,11 @@ export function LabReportPage() {
           />
 
           <LabFieldAuto
+<<<<<<< HEAD
             label="APOLIPOPROTEIN A1 (APOA1) (PROXY)"
+=======
+            label="APOA1 (PROXY)"
+>>>>>>> origin/main
             value={apoA1.toFixed(0)}
             unit="mg/dL"
             refNote="Proxy: HDL × 2.0 · Display only"
@@ -318,7 +344,11 @@ export function LabReportPage() {
           </div>
 
           <LabFieldAuto
+<<<<<<< HEAD
             label="LDL CHOLESTEROL (LDL-C) (FRIEDEWALD)"
+=======
+            label="LDL-C (FRIEDEWALD)"
+>>>>>>> origin/main
             value={friedewaldValid ? ldl.toFixed(0) : 'N/A'}
             unit="mg/dL"
             refNote="LDL = TC − HDL − (TG/5) · Friedewald et al."
@@ -331,7 +361,11 @@ export function LabReportPage() {
             refNote="Non-HDL = TC − HDL · AHA secondary target"
           />
           <LabFieldAuto
+<<<<<<< HEAD
             label="APOLIPOPROTEIN B (APOB) (ESTIMATED)"
+=======
+            label="APOB (ESTIMATED)"
+>>>>>>> origin/main
             value={apoB.toFixed(1)}
             unit="mg/dL"
             refNote="ApoB = 0.65 × Non-HDL + 6.3 · Sniderman et al."
@@ -343,7 +377,11 @@ export function LabReportPage() {
             refNote="Ref: < 0.80 desirable · INTERHEART"
           />
           <LabField
+<<<<<<< HEAD
             label="LIPOPROTEIN(A) [LP(A)]"
+=======
+            label="LP(A)"
+>>>>>>> origin/main
             value={labInputs.lpa}
             min={0} max={200} step={0.1}
             unit="mg/dL"
